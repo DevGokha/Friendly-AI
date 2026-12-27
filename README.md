@@ -9,3 +9,9 @@ Edit individual lessons in src/lessons. Keep IDs stable and consecutive from zer
 Search filters titles, categories, summaries and diagram labels. The cutoff exercise uses fictional scores. Progress and bookmarks live in localStorage per device and origin. Export a backup from My progress before changing browsers. No account, analytics or AI inference services are needed.
 
 The illustrations in public/reader.svg and the app icon were created for this project. Library icons and runtime software retain their licenses in public/THIRD-PARTY-NOTICES.txt. No public reuse license has been selected for the custom code or course material.
+
+## Games
+
+Open #games for the arcade or #game-sprint for the ten-stage Signal Sprint campaign. Tap the lane you want, use the arrow keys, or press 1, 2 or 3. Press P to pause. Effects are off by default. Four consecutive catches charge a shield. Level records and skill-game best scores are stored locally and are separate from the tutorial progress export.
+
+Robot Route, Guess the Class and Fact Detective each unlock Pro and Expert when the preceding difficulty has a best score of at least three out of five. The tests check maze paths, checkpoint order, Sprint wave timing and star thresholds.

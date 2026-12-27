@@ -25,3 +25,25 @@ for(let i=0;i<5;i++){
   assert(points.some(p=>p.blue)&&points.some(p=>!p.blue))
  }
 }
+const {waves,stage,rank}=await import('./src/sprint.mts')
+for(let n=0;n<10;n++){
+ const {goal,count}=stage(n)
+ assert.equal(rank(n,goal-1),0)
+ assert.equal(rank(n,goal),1)
+ assert.equal(rank(n,count),3)
+ for(let run=0;run<100;run++){
+  const rows=waves(n)
+  assert.equal(rows.length,count)
+  rows.forEach((row,i)=>{
+   assert(row.lane!==row.hazard&&row.lane>=0&&row.lane<=2)
+   assert(i===0||row.time>rows[i-1].time+.8)
+  })
+ }
+}
+for(let tier=1;tier<=2;tier++)for(let i=0;i<5;i++){
+ const {best,stops,walls}=makeRound(i,tier)
+ assert.equal(stops.length,tier)
+ assert(best.every((cell,n)=>!walls.includes(cell)&&(!n||adjacent(best[n-1],cell))))
+ assert.equal(best.reduce((i,n)=>n===stops[i]?i+1:i,0),tier)
+}
+console.log('10 Sprint stages and 15 maze routes checked')
