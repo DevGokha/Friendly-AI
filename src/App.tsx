@@ -1,3 +1,4 @@
+import Install from './Install'
 import React,{useState,useEffect} from 'react'
 import {Bookmark,BookOpen,ChartNoAxesColumn,Clock3,Search,CheckCircle2,Play,Download,Upload,Sun,Moon,FlaskConical} from 'lucide-react'
 import Practice from './Practice'
@@ -36,7 +37,7 @@ export default function App({lessons,children}:{lessons:Lesson[],children:React.
  return <div className={data.dark?'shell night':'shell'}>
  <header><nav><a className="brand" href="#learn"><img width="38" src="/icon.svg" alt=""/>Friendly <em>AI</em></a>
  <div className="links"><a className={!saved&&!progress?'active':''} href="#learn"><BookOpen/>Tutorials</a><a className={saved?'active':''} href="#saved"><Bookmark/>Saved</a><a className={progress?'active':''} href="#progress"><ChartNoAxesColumn/>My progress</a></div>
- <button className="theme" aria-label="Toggle dark mode" onClick={()=>set({...data,dark:!data.dark})}>{data.dark?<Sun/>:<Moon/>}</button></nav></header>
+ <Install/><button className="theme" aria-label="Toggle dark mode" onClick={()=>set({...data,dark:!data.dark})}>{data.dark?<Sun/>:<Moon/>}</button></nav></header>
  <main>{msg&&<p role="status">{msg} <button onClick={()=>say('')}>Dismiss</button></p>}
  {item?<section key={item.id}>
  <div className="line"><a href="#learn">All tutorials</a>{mark(item)}</div><small>{item.category} · Lesson {item.order+1} of {count}</small><h1>{item.title}</h1>

@@ -1,1 +1,27 @@
-{"name":"Friendly AI Tutorials","short_name":"Friendly AI","start_url":"./","display":"standalone","theme_color":"#6446dd","background_color":"#fcfdfb","icons":[{"src":"192.png","sizes":"192x192","type":"image/png"},{"src":"512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Friendly AI",
+  "short_name": "Friendly AI",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#6446dd",
+  "background_color": "#fcfdfb",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "description": "Learn AI with 50 illustrated lessons, quizzes and experiments.",
+  "categories": [
+    "education"
+  ],
+  "lang": "en"
+}
