@@ -1,0 +1,17 @@
+---
+id: 32
+title: "What embeddings capture"
+summary: "Compare meanings using two short vectors."
+flow: ["Text", "Vector", "Similarity"]
+task: "Place cocoa at [1, 3]. Is it closer to tea or bus?"
+solution: "Tea is two units away. Bus is more than four units away. Proximity suggests relatedness in this map, not identical meaning."
+question: "Which item is nearest to tea in the original map?"
+options: ["Bus", "Coffee", "Both are equally close"]
+correct: 1
+why: "Only one coordinate changes by one unit between tea and coffee."
+category: "Large Language Models"
+order: 30
+---
+An embedding represents an item with numbers learned from data. Nearby vectors often reflect a useful relationship. The meaning of nearby depends on the model and task.
+
+Use a toy map with tea at [1, 1], coffee at [2, 1] and bus at [5, 4]. From tea, coffee is one unit away. The bus is five units away by straight-line distance. Real dimensions rarely have simple names.

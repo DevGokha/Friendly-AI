@@ -1,0 +1,17 @@
+---
+id: 18
+title: "Measure a prediction error"
+summary: "Compare two models using squared loss."
+flow: ["Prediction", "Error", "Loss"]
+task: "Compare predictions of 9 and 15 for the same 12 sales."
+solution: "Both have squared loss 9. This loss treats overestimating and underestimating equally, even if the shop’s costs differ."
+question: "What is the squared loss for an error of −5?"
+options: ["25", "−25", "5"]
+correct: 0
+why: "Multiplying −5 by itself gives 25."
+category: "Deep Learning"
+order: 12
+---
+A loss function turns mistakes into numbers that a training algorithm can minimize. Squared loss multiplies the prediction error by itself, making larger misses disproportionately expensive.
+
+A shop sells 12 loaves. Forecasts of 10 and 16 miss by −2 and 4. Squaring gives losses of 4 and 16. The second miss is twice as large but contributes four times the loss.

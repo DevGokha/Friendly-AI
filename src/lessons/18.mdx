@@ -1,0 +1,17 @@
+---
+id: 17
+title: "From pixels to patterns"
+summary: "Trace information through hidden layers."
+flow: ["Pixels", "Hidden layers", "Scores"]
+task: "A network receives a 5 by 5 grayscale image and predicts one of ten digits. Count input values and output scores."
+solution: "There are 25 pixel values and ten output scores. The sizes of the hidden layers are design choices."
+question: "What goes into the second layer?"
+options: ["Only the final label", "Outputs of the previous layer", "A new training dataset"]
+correct: 1
+why: "Layers compose transformations of the same example."
+category: "Deep Learning"
+order: 11
+---
+A neural network connects many neurons. Each layer transforms the values from the previous one. Hidden layers are the stages between the raw input and the final output.
+
+In an image classifier, early layers may respond to edges. Later layers can combine evidence from curves and corners. A final layer uses those combinations to score possible digits. These patterns emerge during training and are rarely a perfect set of human-readable rules.

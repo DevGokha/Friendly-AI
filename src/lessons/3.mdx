@@ -1,0 +1,19 @@
+---
+id: 2
+category: "Generative AI"
+title: "How chatbots write"
+summary: "Predict the next word and discover why chatbots slip up."
+flow: ["Prompt", "Next token", "Repeat"]
+task: "Add ‘I just boiled water and opened a box of tea bags’ before the sentence. How might the choices change?"
+solution: "Tea becomes more plausible because the earlier words supply context. The percentages above are illustrative, not measurements."
+question: "What does a high next-token probability tell you?"
+options: ["A fact was verified", "The answer has a source", "The token fits the context well"]
+correct: 2
+why: "The model estimates which text fits. Factual verification is a separate task."
+order: 23
+---
+Finish ‘Please pour me a cup of …’ You might choose tea, coffee or water. A language model uses the text so far to assign probabilities to possible next tokens. A token can be a word, part of a word or punctuation.
+
+Imagine a simplified model with tea at 50%, coffee at 30% and water at 20%. It can pick the most likely option or sample from this distribution. Once it picks tea, the new text includes tea and the model predicts again.
+
+A plausible sentence can still contain an invented detail. Ask for a summary of a meeting with no date and a chatbot might supply one anyway. Check dates, names and numbers against the original.

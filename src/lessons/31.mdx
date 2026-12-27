@@ -1,0 +1,17 @@
+---
+id: 30
+title: "Ask for structured output"
+summary: "Extract a task without inventing a deadline."
+flow: ["Notes", "Fields", "Validation"]
+task: "The model returns Friday as the due date. The format is valid. Should you accept it?"
+solution: "No. A valid field can hold a false value. Compare the date with the source and leave it unknown."
+question: "What can a schema check directly?"
+options: ["Whether a promise was sincere", "Whether a future event will occur", "Whether a required field exists"]
+correct: 2
+why: "A schema constrains structure. Evidence checks are a separate step."
+category: "Prompt Engineering"
+order: 28
+---
+Structured output makes a response easier to use in another program. Decide which fields are required and how to represent unknown values before writing the prompt.
+
+Try “Extract owner, task and due date. Use null for missing fields. Return only those fields.” For “Asha will check the projector”, expect Asha, check the projector and null. A program should verify field names and types before storing the result.

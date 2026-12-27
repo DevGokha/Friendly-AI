@@ -1,0 +1,17 @@
+---
+id: 21
+title: "Slide a filter across pixels"
+summary: "Detect a brightness change with a tiny kernel."
+flow: ["Window", "Multiply", "Response"]
+task: "Apply the filter to 90 followed by 20."
+solution: "The result is −70. Its magnitude is the same as the first edge but the direction reverses."
+question: "What does zero mean for this particular filter?"
+options: ["The two values match", "Both values are black", "An object was recognized"]
+correct: 0
+why: "Subtracting equal brightness values always gives zero."
+category: "Computer Vision"
+order: 15
+---
+A convolutional layer can scan an image using a small grid of weights called a kernel. It uses the same weights at many positions, so a feature can be detected in different places.
+
+Try a one-dimensional version with weights −1 and 1. For neighbouring brightness values 20 and 90, the response is −20 plus 90, or 70. Slide one place to 90 and 90. The response drops to zero.

@@ -1,0 +1,17 @@
+---
+id: 43
+title: "Build an agent loop"
+summary: "Stop a search when it has enough evidence."
+flow: ["Observe", "Act", "Check"]
+task: "All three searches return only a building. What should happen?"
+solution: "Stop at the limit, share the confirmed building and mark the room unknown. Offer a human contact if available."
+question: "Why stop before the third call when the room is known?"
+options: ["Three calls are mandatory", "The success condition is already met", "The final answer must use every tool"]
+correct: 1
+why: "A step budget is a ceiling and success can end the loop earlier."
+category: "Agentic AI"
+order: 42
+---
+A loop repeats a decision after receiving new information. Define success and a maximum number of actions before starting. Otherwise a failed tool can cause repeated requests.
+
+A campus assistant has three searches to find a room number. The first result names a building. The second provides a room in that building for the right event and date. The assistant has enough evidence to stop after two searches.

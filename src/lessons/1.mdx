@@ -1,0 +1,19 @@
+---
+id: 0
+category: "AI fundamentals"
+title: "What is AI?"
+summary: "See how a mail app spots spam in a crowded inbox."
+flow: ["Email", "Model", "Spam score"]
+task: "Raise the cutoff to 0.90. Where does the message go now? What could go wrong?"
+solution: "It stays in the inbox because 0.82 is below 0.90. Fewer real messages may get hidden, but more spam may slip through."
+question: "Which example shows learning from data?"
+options: ["Block a fixed list of senders", "Adjust predictions using labeled messages", "Sort emails by date"]
+correct: 1
+why: "The labels provide examples the model can use to change its predictions."
+order: 0
+---
+Imagine opening your inbox to find a fake prize offer already in the spam folder. Artificial intelligence (AI) is the broad field of building systems that perform tasks such as recognizing patterns, making predictions and generating language.
+
+A simple rule might block every message containing ‘free’. That would also hide ‘Are you free for lunch?’ A machine learning system can learn from examples where people marked messages as spam or legitimate. It can weigh several clues together, including the sender and surrounding words.
+
+Suppose the model gives a message a spam score of 0.82. The app moves messages scoring at least 0.80 to spam. The score is a prediction. The cutoff is a choice the app designer makes.

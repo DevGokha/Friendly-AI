@@ -1,0 +1,19 @@
+---
+id: 4
+category: "Computer Vision"
+title: "AI that sees"
+summary: "Find defects with a robot camera inside an air duct."
+flow: ["Camera", "Detector", "Review"]
+task: "A reviewer finds four more blocked frames among the unflagged images. What fraction of all blocked frames did the detector catch?"
+solution: "It found 8 of 12, roughly 67%. This is recall. The earlier 8 of 10, or 80%, is precision. Both numbers matter."
+question: "Which test best checks performance in a new building?"
+options: ["Reuse training images", "Use footage from a separate site", "Check only the flagged frames"]
+correct: 1
+why: "An independent site tests changes in lighting, camera angle and duct surfaces."
+order: 16
+---
+A robot travels inside a ventilation duct. An operator wants to find blocked vents without reviewing every second of footage. A computer vision model can flag frames for inspection.
+
+A person draws a rectangle around each visible blockage in training images. An object detector learns to predict both the object type and its location. Include clean vents and dark shadows so the model sees difficult negative examples too.
+
+Suppose the robot flags ten frames. A reviewer finds eight real blockages and two shadows. Eight out of ten alerts were correct. To find missed blockages, also review unflagged frames. Test on a different building because nearby frames can look almost identical.

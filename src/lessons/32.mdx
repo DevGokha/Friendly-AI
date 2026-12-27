@@ -1,0 +1,17 @@
+---
+id: 31
+title: "Test two prompts fairly"
+summary: "Build a tiny scorecard for summaries."
+flow: ["Fixed inputs", "Two prompts", "Scorecard"]
+task: "Which would you choose for a draft calendar where false dates are especially costly?"
+solution: "Choose B under that priority and flag its missing date for review. Check fresh notes before adopting the change."
+question: "Why use the same test notes?"
+options: ["To isolate the effect of the prompt", "To guarantee equal outputs", "To avoid checking facts"]
+correct: 0
+why: "Different notes could make one prompt look better simply because its inputs were easier."
+category: "Prompt Engineering"
+order: 29
+---
+A prompt that works on one example may fail when the input is longer or ambiguous. Define the goal first and compare prompts on the same cases with the same model settings.
+
+Try five notes with known dates and five without dates. Prompt A extracts all five real dates but invents three more. Prompt B extracts four real dates and invents none. Count omissions and inventions separately.

@@ -1,0 +1,17 @@
+---
+id: 34
+title: "Budget a context window"
+summary: "Make room for a reply before adding documents."
+flow: ["Instructions", "Evidence", "Reply"]
+task: "Can you fit three passages of 300 tokens each?"
+solution: "They require 900 tokens. Trim at least 100, shorten the history or select the two strongest passages."
+question: "What should be reserved before filling the window?"
+options: ["The entire document archive", "Space for the reply", "All previous conversations"]
+correct: 1
+why: "A response needs room within the assumed shared limit."
+category: "Large Language Models"
+order: 32
+---
+A context window limits how many tokens a model can handle in a request. In a system with a shared input and output budget, long documents can crowd out room for the response.
+
+Assume a toy limit of 2,000 tokens. Instructions and the question take 300, conversation history takes 500 and you reserve 400 for the answer. That leaves 800 for retrieved text. Include any formatting overhead in the estimate.

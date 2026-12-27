@@ -1,0 +1,17 @@
+---
+id: 45
+title: "Keep a human in control"
+summary: "Design an approval step for outgoing messages."
+flow: ["Draft", "Review", "Send"]
+task: "A send attempt times out after the server may have accepted it. Should the agent immediately repeat it?"
+solution: "Check the send record using a unique request ID first. If the result is uncertain, flag it for review before repeating the action."
+question: "What should invalidate the original approval?"
+options: ["Reopening the unchanged preview", "A new recipient", "Reading the draft aloud"]
+correct: 1
+why: "The previous approval covered a specific audience."
+category: "Agentic AI"
+order: 44
+---
+An agent that sends messages can affect real people. Separate drafting from sending and show the exact recipients, subject and body for review.
+
+A teacher approves a reminder for one class. If a later edit adds another class, the approved action has changed. Request fresh approval for that version. Record the send result so a retry does not create duplicate messages.

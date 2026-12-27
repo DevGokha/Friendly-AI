@@ -1,0 +1,17 @@
+---
+id: 48
+title: "Manufacturing · Review defect alerts"
+summary: "Balance inspection workload and missed defects."
+flow: ["Sensor data", "Alert", "Inspection"]
+task: "Which setting meets a requirement to catch at least 85% of defects in this batch?"
+solution: "The lower cutoff catches 18 of 20, or 90%. The higher one catches 14 of 20, or 70%. Recheck the result on later batches."
+question: "Why sample products with no alert?"
+options: ["To discover missed defects", "To count only correct alerts", "To increase the model score"]
+correct: 0
+why: "Checking flagged products alone cannot reveal how many defects passed through."
+category: "AI across industries"
+order: 48
+---
+A factory model flags products that may have surface defects. Every alert takes inspection time. Raising the cutoff usually reduces alerts and can let more defects pass unnoticed.
+
+In a fictional batch with 20 defects, a low cutoff raises 40 alerts and catches 18 defects. A higher cutoff raises 16 alerts and catches 14. The higher setting removes 24 reviews but misses four additional defects.

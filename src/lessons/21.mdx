@@ -1,0 +1,17 @@
+---
+id: 20
+title: "Read an image as numbers"
+summary: "Explore a tiny grayscale picture."
+flow: ["Pixels", "Brightness", "Grid"]
+task: "Double the image width and height. How many brightness values will it contain?"
+solution: "A 4 by 2 grid becomes 8 by 4, so it grows from 8 to 32 values."
+question: "What defines the edge here?"
+options: ["The image filename", "The number of files", "A sharp change in neighbouring values"]
+correct: 2
+why: "The brightness jump marks the boundary."
+category: "Computer Vision"
+order: 14
+---
+A grayscale image can be stored as a grid of brightness values. In a common 8-bit format, zero is black and 255 is white. A colour image often stores red, green and blue separately.
+
+Imagine two rows. Both read 0, 0, 255, 255. The left half is dark and the right half is bright. The sharp change between columns two and three creates a vertical edge.

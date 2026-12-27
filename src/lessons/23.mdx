@@ -1,0 +1,17 @@
+---
+id: 22
+title: "Boxes or pixel masks?"
+summary: "Choose how to label a damaged surface."
+flow: ["Photo", "Annotation", "Area"]
+task: "A mask covers 30 of 600 visible panel pixels. Estimate the visible fraction damaged."
+solution: "30 divided by 600 is 5%. Perspective and camera scale still matter when converting pixels to physical area."
+question: "Which output follows a curved scratch most closely?"
+options: ["A pixel mask", "A single label", "A rectangular box"]
+correct: 0
+why: "A mask can trace an irregular boundary."
+category: "Computer Vision"
+order: 17
+---
+A classifier can say whether a defect exists. A detector can draw a rectangle around it. Segmentation assigns a category to individual pixels, which helps when the shape matters.
+
+Suppose a scratch bends through a rectangle of 100 pixels. Only 18 pixels actually belong to the scratch. Counting the whole rectangle would exaggerate the affected area. A mask lets us count only the marked pixels.

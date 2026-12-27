@@ -1,0 +1,17 @@
+---
+id: 14
+title: "Group customers without labels"
+summary: "Try one round of k-means by hand."
+flow: ["Values", "Nearest centre", "New means"]
+task: "Assign a shopper with 6 visits using the updated centres."
+solution: "The distances are 4 and 3, so assign the shopper to 9. Visit counts alone tell us little about why people shop."
+question: "What changes during the update step?"
+options: ["Original visit counts", "Centre positions", "The chosen number of groups"]
+correct: 1
+why: "Each centre moves to the mean of its assigned points."
+category: "Machine Learning"
+order: 8
+---
+Clustering groups examples by similarity without a target label. In k-means you choose how many centres to use, then alternate between assigning points and moving those centres.
+
+Four shoppers made 1, 3, 8 and 10 visits. Start with centres at 1 and 10. The first two shoppers are closer to 1. The other two are closer to 10. Their group averages move the centres to 2 and 9.

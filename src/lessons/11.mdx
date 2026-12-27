@@ -1,0 +1,17 @@
+---
+id: 10
+title: "Features, labels and predictions"
+summary: "Build a tiny delivery dataset."
+flow: ["Distance", "Model", "Minutes"]
+task: "A new order travels 4 km and arrives after 28 minutes. Which value could the app know at checkout?"
+solution: "The 4 km distance can be estimated from the address. Save 28 minutes as the observed label for later evaluation."
+question: "What should the café predict?"
+options: ["Receipt number", "The known delivery address", "Minutes until arrival"]
+correct: 2
+why: "Delivery time is the unknown quantity that customers need."
+category: "AI fundamentals"
+order: 2
+---
+A feature is information available when a prediction is made. A label is the outcome you want the model to learn. For a café estimating delivery time, distance and queue length are possible features.
+
+Suppose a receipt says 3 km, two orders ahead, 22 minutes to arrive. In training, 22 is the label. When a new order comes in, its actual delivery time is still unknown. The model can only estimate it.

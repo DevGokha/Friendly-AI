@@ -1,0 +1,17 @@
+---
+id: 40
+title: "Evaluate retrieval quality"
+summary: "Calculate recall at three and reciprocal rank."
+flow: ["Known sources", "Ranked hits", "Metrics"]
+task: "Move D to first place and rank the list D, A, B, C. Recalculate both values."
+solution: "Both relevant passages are now in the first three, giving recall 1. The first hit is at rank one, giving reciprocal rank 1."
+question: "Can perfect recall guarantee a correct written answer?"
+options: ["No, generation can still misread the evidence", "Yes, every retrieved word will be copied", "Yes, ranking verifies the claim"]
+correct: 0
+why: "Evaluate the generated claims against their sources separately."
+category: "RAG"
+order: 39
+---
+Prepare questions with a list of relevant passages for each. Recall at k measures how many known relevant passages occur in the first k results divided by the total number of known relevant passages.
+
+For a question with relevant passages B and D, the ranking is A, B, C, D. Recall at three is one half. The first relevant item is second, so reciprocal rank is also one half. Averaging reciprocal ranks across questions gives MRR.

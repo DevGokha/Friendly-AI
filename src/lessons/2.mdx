@@ -1,0 +1,19 @@
+---
+id: 1
+category: "Machine Learning"
+title: "How machines learn"
+summary: "Train a tiny fruit classifier with pencil and paper."
+flow: ["Examples", "Training", "Prediction"]
+task: "Test the color rule on a red apple, a yellow apple, a yellow lemon and a green apple. Count green as unknown."
+solution: "Two correct out of four. Try adding shape as another feature and collecting apples in more colors. Keep fresh examples for a new test."
+question: "Why keep some fruit out of training?"
+options: ["To test on unseen examples", "To guarantee perfect accuracy", "To remove unusual colors"]
+correct: 0
+why: "Fresh examples reveal how well the rule works beyond the training set."
+order: 4
+---
+A fruit sorter needs to distinguish apples from lemons. Each fruit has a feature, its color, and a label, the fruit name. Training means using known examples to choose a rule that makes fewer mistakes.
+
+Take two red apples and two yellow lemons. A rule that calls every fruit an apple gets two right. A rule that calls red fruit apples and yellow fruit lemons gets all four right. A simple learning algorithm could pick the second rule by comparing these results.
+
+Now test on fruit you kept aside. A yellow apple fools the second rule. Perfect training performance can hide a weak shortcut. A fair test includes the variety the sorter will actually see.

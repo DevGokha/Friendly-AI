@@ -1,0 +1,17 @@
+---
+id: 49
+title: "Logistics · Forecast delivery times"
+summary: "Compare a model against a simple baseline."
+flow: ["Route history", "Forecast", "Actual time"]
+task: "Which forecast has lower mean absolute error? What would you check before using it?"
+solution: "The model averages 3 minutes and the baseline about 6.7. Check more routes, peak hours and unusual delays before adopting it."
+question: "Why keep a baseline?"
+options: ["To guarantee every arrival time", "To measure whether complexity improves predictions", "To remove late deliveries from testing"]
+correct: 1
+why: "A simple reference shows how much the new model actually adds."
+category: "AI across industries"
+order: 49
+---
+A dispatch team can begin with a baseline such as the typical journey time for a route. Compare more complex models using the same future deliveries and only information available when dispatching.
+
+Three trips take 20, 30 and 40 minutes. A baseline always predicts 30, giving absolute errors of 10, 0 and 10. A model predicts 22, 27 and 36, giving errors of 2, 3 and 4. Mean absolute error averages those distances.

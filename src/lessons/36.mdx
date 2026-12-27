@@ -1,0 +1,17 @@
+---
+id: 35
+title: "Temperature and sampling"
+summary: "Compare predictable and varied word choices."
+flow: ["Scores", "Temperature", "Sample"]
+task: "For an experiment, generate five short story openings at each of two settings. What would you measure?"
+solution: "Count distinct openings and repeated phrases while keeping the prompt and model fixed. Five samples offer a quick illustration, not a reliable benchmark."
+question: "What does a higher temperature typically change?"
+options: ["Size of the model weights", "Access to current information", "Variety of sampled output"]
+correct: 2
+why: "Sampling changes how tokens are chosen. It supplies no new evidence."
+category: "Large Language Models"
+order: 33
+---
+A model produces scores for possible next tokens. Temperature rescales the scores before they become probabilities. With positive temperatures, a lower value generally concentrates more probability on high-scoring choices.
+
+Imagine a word game where “rain” leads “wind” and “fog”. Cooling the distribution makes rain more dominant. Warming it gives alternatives a greater chance without changing which raw score was highest.

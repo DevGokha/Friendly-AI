@@ -1,0 +1,17 @@
+---
+id: 23
+title: "Split text into tokens"
+summary: "Compare two ways to divide a message."
+flow: ["Sentence", "Tokenizer", "Token IDs"]
+task: "Count the units in both versions. Which would take more positions in the model?"
+solution: "The first uses three positions and the second uses five. A different tokenizer may also handle spaces separately."
+question: "Why can the same text have two token counts?"
+options: ["Each letter is always a token", "Tokenizers use different vocabularies", "Only verbs receive IDs"]
+correct: 1
+why: "The rules and vocabulary determine which pieces stay together."
+category: "Natural Language Processing"
+order: 18
+---
+A tokenizer breaks text into units a model can use. A vocabulary maps each familiar unit to an ID. The ID is a lookup key and its size does not measure importance.
+
+Take “Replaying music!” A toy word tokenizer might produce Replaying, music and the exclamation mark. A subword tokenizer might split the first word into Re, play and ing. Real vocabulary choices differ across models and languages.

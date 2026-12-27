@@ -1,0 +1,17 @@
+---
+id: 41
+title: "Workflow or agent?"
+summary: "Choose how much freedom a task needs."
+flow: ["Goal", "Decision", "Action"]
+task: "A program converts every invoice into the same three fields. Does it need an agent?"
+solution: "A fixed extraction and validation workflow is enough. Add flexible planning only if measured exceptions justify it."
+question: "What distinguishes the agent in this example?"
+options: ["It always uses a larger model", "It must use several agents", "It can choose its next permitted action"]
+correct: 2
+why: "The key distinction is who decides the next step."
+category: "Agentic AI"
+order: 40
+---
+A workflow follows a path you specify. An agent can choose among allowed actions using a goal and its observations. Both can use a language model.
+
+To summarize every uploaded report, always extract text, summarize and save a draft. For a missing parcel enquiry, the next step depends on whether an order ID is present and what the tracking service returns. A small decision tree may still handle common cases.

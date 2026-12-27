@@ -1,0 +1,17 @@
+---
+id: 11
+title: "Classification or regression?"
+summary: "Choose a prediction task for a cycle shop."
+flow: ["Rental log", "Question", "Output"]
+task: "Staffing increases above 50 rentals. Convert forecasts of 47, 50 and 63 to labels."
+solution: "Quiet, quiet, busy. Exactly 50 does not exceed the rule."
+question: "Which target is a regression target?"
+options: ["Ride duration in minutes", "Bike type", "Returned or overdue"]
+correct: 0
+why: "The size of a numerical error matters when estimating duration."
+category: "Machine Learning"
+order: 5
+---
+Classification chooses among categories. Regression estimates a number. The same rental records can support both tasks depending on what the owner needs to decide.
+
+To estimate tomorrow’s rental count, predict a number such as 47. To decide whether to call in extra staff, predict busy or quiet. You could also apply a staffing threshold to the predicted count. That preserves more information when staffing rules change.

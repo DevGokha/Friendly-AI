@@ -1,0 +1,17 @@
+---
+id: 39
+title: "Rerank and cite evidence"
+summary: "Choose which passage can support an answer."
+flow: ["Candidates", "Reranker", "Citation"]
+task: "Remove passage B. Can the assistant infer Saturday hours from A?"
+solution: "No. Search again or report that Saturday hours are missing. An unsupported citation would mislead the student."
+question: "When should you improve initial retrieval?"
+options: ["When the source is already first", "When the font is too small", "When the relevant passage never reaches the reranker"]
+correct: 2
+why: "A reranker can only compare the candidates it receives."
+category: "RAG"
+order: 38
+---
+Retrieval finds possible evidence quickly. A reranker examines the question alongside each candidate and orders them again. It cannot promote a passage that never entered the candidate set.
+
+A student asks when the robotics lab opens on Saturday. Passage A lists weekday hours. B says “Saturday access starts at 10 am.” C lists lab equipment. Rank B first and cite its section alongside the answer.

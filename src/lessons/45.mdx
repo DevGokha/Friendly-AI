@@ -1,0 +1,17 @@
+---
+id: 44
+title: "Memory and checkpoints"
+summary: "Resume a task after a connection drops."
+flow: ["Task state", "Checkpoint", "Resume"]
+task: "A draft was created but never approved. Which step should resume?"
+solution: "Reopen the review step with the saved draft. A saved draft is not approval to publish it."
+question: "Which field is most useful for resuming?"
+options: ["All unrelated conversations", "The colour of the browser window", "Last completed step"]
+correct: 2
+why: "The last completed step tells the workflow what still needs attention."
+category: "Agentic AI"
+order: 43
+---
+Working memory holds information for the current task. A checkpoint stores enough state to resume later. Long-term preferences belong in a separate store with a clear reason for retaining them.
+
+A study planner has collected three topics and drafted a schedule. Save the topic list, draft version and pending review step. After a crash the planner can reopen the draft instead of asking the learner to start again.

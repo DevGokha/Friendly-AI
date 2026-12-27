@@ -1,0 +1,9 @@
+---
+import App from '../App'
+import '../style.css'
+const entries = Object.values(import.meta.glob('../lessons/*.mdx',{eager:true})).sort((a:any,b:any)=>a.frontmatter.order-b.frontmatter.order)
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#6446dd"/><link rel="manifest" href="/app.webmanifest"/><link rel="icon" href="/icon.svg"/><link rel="apple-touch-icon" href="/192.png"/><title>Friendly AI · Learn AI by doing</title></head>
+<body><App client:load lessons={entries.map((a:any)=>a.frontmatter)}>
+{entries.map(({Content,frontmatter}:any)=><div id={'text-'+frontmatter.id}><Content/></div>)}
+</App><script>if('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js').catch(console.warn)</script></body></html>

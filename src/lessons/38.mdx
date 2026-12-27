@@ -1,0 +1,17 @@
+---
+id: 37
+title: "Split documents into chunks"
+summary: "Keep a rule and its exception together."
+flow: ["Handbook", "Sections", "Chunks"]
+task: "A paragraph begins “This limit doubles during holidays.” What should you include with it?"
+solution: "Keep the sentence that defines the original limit, plus its heading. Store a page reference so readers can verify it."
+question: "Why might two chunks overlap?"
+options: ["To preserve context near a boundary", "To guarantee the answer is correct", "To eliminate indexing"]
+correct: 0
+why: "A small repeated section can keep related sentences together."
+category: "RAG"
+order: 36
+---
+A chunk is a passage the search system can return. Very long chunks may drown the answer in irrelevant text. Very short ones may separate facts that belong together.
+
+A handbook says “Books are due in 14 days. Reference books must stay inside.” If the first sentence is retrieved alone, someone may wrongly apply the rule to reference books. Splitting at topic headings can preserve the exception.

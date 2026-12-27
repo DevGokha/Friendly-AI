@@ -1,0 +1,17 @@
+---
+id: 13
+title: "Follow a decision tree"
+summary: "Route a support ticket through two questions."
+flow: ["Ticket", "Branch", "Queue"]
+task: "Someone cannot sign in and also reports a failed payment. Trace the path."
+solution: "The first question sends them to account support. The tree never reaches billing. A second label might be useful for mixed requests."
+question: "Where does a tree produce its final prediction?"
+options: ["At every training row", "Before the first test", "At a leaf"]
+correct: 2
+why: "A leaf stores the outcome of a completed path."
+category: "Machine Learning"
+order: 7
+---
+A decision tree tests one feature at a time. Each answer leads to another test or to a final prediction called a leaf.
+
+Consider a tree learned from helpdesk tickets. If the customer cannot sign in, choose account support. Otherwise, check whether a payment failed. A failed payment goes to billing. All other cases go to general support. The first matching path determines the result.

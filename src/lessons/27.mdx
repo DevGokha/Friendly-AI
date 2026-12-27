@@ -1,0 +1,17 @@
+---
+id: 26
+title: "When sentiment gets tricky"
+summary: "Separate product feedback from delivery feedback."
+flow: ["Review", "Aspect", "Opinion"]
+task: "Label the aspects in “Helpful staff, but I waited an hour.”"
+solution: "Staff service is positive and waiting time is negative. Say what evidence supports each label instead of inferring the writer’s entire mood."
+question: "What would a single positive label hide?"
+options: ["The product category", "The order number", "The complaint about packaging"]
+correct: 2
+why: "A mixed review needs more than one aspect to preserve both opinions."
+category: "Natural Language Processing"
+order: 21
+---
+Sentiment analysis estimates the opinion expressed in text. A single overall label can hide disagreements between parts of a review.
+
+“The headphones sound great, but the box arrived crushed.” Sound quality receives positive feedback. Packaging receives negative feedback. An aspect-based system records both and can send them to different teams.

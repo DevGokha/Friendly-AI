@@ -1,0 +1,19 @@
+---
+id: 3
+category: "Prompt Engineering"
+title: "Write a better prompt"
+summary: "Turn rough notes into a useful study quiz."
+flow: ["Notes", "Instructions", "Quiz"]
+task: "Rewrite the prompt so a learner can practice one question at a time."
+solution: "Add ‘Ask one question, wait for my answer, then explain it in one sentence before asking the next question.’ Check that the first reply contains only one question."
+question: "Which instruction helps prevent unsupported details?"
+options: ["Use only the supplied notes and flag gaps", "Sound more confident", "Write a longer answer"]
+correct: 0
+why: "A source boundary makes checking easier. You still need to compare the answer with the notes."
+order: 26
+---
+Start with ‘Help me study’. The assistant has to guess your topic, difficulty and preferred format. Give it source material and a task you can check.
+
+Try this prompt in any chatbot. ‘Use only these notes. Evaporation changes liquid water into vapor. Condensation changes vapor into liquid. Write two questions for a beginner. Put the answers at the end. If a fact is missing, say so.’
+
+Compare the output with the notes. A good question might ask which process forms droplets on a cold glass. The answer should be condensation. If the response mentions a specific temperature, check whether your notes support it.

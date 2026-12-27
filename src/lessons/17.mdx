@@ -1,0 +1,17 @@
+---
+id: 16
+title: "Inside a neuron"
+summary: "Combine two clues into a single score."
+flow: ["Inputs", "Weighted sum", "Activation"]
+task: "Mark the same task complete. What comes out of ReLU?"
+solution: "The score becomes 3 minus 4 minus 1, or −2. ReLU returns zero."
+question: "What does the bias do?"
+options: ["Shifts the score before activation", "Counts the training examples", "Removes all negative weights"]
+correct: 0
+why: "The bias adds a constant even when the inputs are zero."
+category: "Deep Learning"
+order: 10
+---
+A simple artificial neuron multiplies each input by a weight, adds a bias and applies a function. A weight controls how strongly an input affects the result.
+
+For a toy reminder system give an approaching deadline a weight of 3 and a completed task a weight of −4. Use 1 for yes and 0 for no. With a bias of −1, a pending task near its deadline scores 3 plus 0 minus 1, or 2. A ReLU activation keeps positive scores and turns negative ones into zero.

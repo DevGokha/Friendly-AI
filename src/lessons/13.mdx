@@ -1,0 +1,17 @@
+---
+id: 12
+title: "Fit a line to travel times"
+summary: "Estimate a journey with slope and intercept."
+flow: ["Distance", "Line", "Time"]
+task: "Predict a 7 km trip. The real trip took 29 minutes. How far off were you?"
+solution: "The prediction is 25 minutes, an underestimate of 4. Two observations cannot capture traffic variation."
+question: "What does the slope represent?"
+options: ["Total trip time", "Extra minutes per kilometre", "Distance at the starting stop"]
+correct: 1
+why: "A slope describes the change in the prediction for one extra unit of input."
+category: "Machine Learning"
+order: 6
+---
+A bus route has a fixed wait and a travel time that grows with distance. A simple linear model predicts minutes as a starting value plus minutes per kilometre times distance.
+
+A 2 km trip took 10 minutes and a 5 km trip took 19. The change is 9 minutes across 3 km, so the slope is 3. Subtract 2 times 3 from 10 to find a starting value of 4. The fitted rule is 4 plus 3 times distance.

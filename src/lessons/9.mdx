@@ -1,0 +1,19 @@
+---
+id: 8
+category: "AI fundamentals"
+title: "Fair tests for AI"
+summary: "Spot a hidden problem in a voice assistant’s results."
+flow: ["Recordings", "Test", "Compare"]
+task: "Imagine 50 quiet and 50 noisy commands with the same success rates. Estimate the overall score."
+solution: "50 correct in quiet settings plus 25 in noise gives 75 out of 100. The model stayed the same. The test mix changed."
+question: "Which result matters most for a noisy workshop?"
+options: ["Total number of recordings", "Quiet-room accuracy", "Accuracy on representative workshop audio"]
+correct: 2
+why: "The test should reflect the conditions where people will use the assistant."
+order: 3
+---
+A voice assistant transcribes 90 of 100 commands correctly. Is it ready for a busy workshop? The total alone leaves out where those recordings came from.
+
+Suppose it got all 80 quiet-room commands right and only 10 of 20 noisy commands right. The overall score looks strong because quiet rooms dominate the test. In the workshop it only got half right.
+
+Build a test set that reflects everyday conditions. Include different speakers, distances and background sounds with permission. Report results for each setting. Keep a separate set for the final evaluation after improvements.

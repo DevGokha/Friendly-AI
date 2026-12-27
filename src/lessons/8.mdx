@@ -1,0 +1,19 @@
+---
+id: 7
+category: "Generative AI"
+title: "Check an AI answer"
+summary: "Catch an invented claim in a meeting summary."
+flow: ["Source", "Compare", "Correct"]
+task: "Write one action item using the note. Include an owner and a deadline only if known."
+solution: "Ravi will check room availability. The note gives no deadline. Friday is a potential demo date."
+question: "Which phrase is supported by the note?"
+options: ["Friday is confirmed", "Ravi will check availability", "Maya booked a room"]
+correct: 1
+why: "The note assigns Ravi a task. It gives no evidence that anyone completed it."
+order: 25
+---
+Read this fictional meeting note. ‘Maya suggested a Friday demo. Ravi will check room availability. No date was confirmed.’ A generated summary says ‘Ravi booked the room for Friday.’
+
+Break the sentence into claims. Was the room booked? Was Friday confirmed? The note supports neither claim. The summary changed a future task into a completed action and a suggestion into a decision.
+
+Rewrite the summary with the original uncertainty intact. ‘Maya proposed Friday. Ravi will check the room. The date is still open.’ For longer documents, keep the relevant passage beside each claim.

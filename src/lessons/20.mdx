@@ -1,0 +1,17 @@
+---
+id: 19
+title: "How training updates weights"
+summary: "Take one gradient descent step."
+flow: ["Loss", "Gradient", "Update"]
+task: "Start at 2 again. Use a gradient of −3 and rate of 0.1."
+solution: "Subtracting −0.3 increases the weight to 2.3. The gradient direction matters."
+question: "What sets the size of the step for a fixed gradient?"
+options: ["Image width", "Learning rate", "Class name"]
+correct: 1
+why: "The rate scales the gradient used in the update."
+category: "Deep Learning"
+order: 13
+---
+Backpropagation works backward through the network to compute how each weight affects the loss. An optimizer uses these gradients to adjust the weights.
+
+In basic gradient descent, subtract the learning rate times the gradient from the current weight. With a weight of 2, gradient of 6 and rate of 0.1, the new weight is 1.4. A very large rate can overshoot a useful value.

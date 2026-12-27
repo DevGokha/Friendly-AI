@@ -1,0 +1,17 @@
+---
+id: 36
+title: "Prompting or fine-tuning?"
+summary: "Choose how to teach a consistent writing style."
+flow: ["Goal", "Examples", "Method"]
+task: "The shop changes its closing time weekly. Where should updates go?"
+solution: "Update the maintained record and retrieve it for each relevant question. Check the returned date and location."
+question: "Which method involves additional parameter training?"
+options: ["Fine-tuning", "Adding a paragraph to a prompt", "Looking up a schedule"]
+correct: 0
+why: "Fine-tuning changes trainable weights through optimization."
+category: "Large Language Models"
+order: 34
+---
+Prompting supplies instructions at request time. Fine-tuning trains some or all model parameters on additional examples. Retrieval supplies relevant material when a question arrives.
+
+A shop wants replies in its house style and accurate opening hours. Start with a style guide and sample replies. Retrieve current hours from a maintained record. If consistent formatting still fails on many examples, test fine-tuning on approved samples.

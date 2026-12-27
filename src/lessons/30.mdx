@@ -1,0 +1,17 @@
+---
+id: 29
+title: "Teach a format with examples"
+summary: "Show a model exactly how to tag feedback."
+flow: ["Examples", "New input", "Tag"]
+task: "Add an example for “Tracking has not updated” if the only labels are Packaging, Hardware and Other."
+solution: "Use Other because this concerns delivery tracking. A boundary example can reduce forced guesses."
+question: "How do these examples guide the model?"
+options: ["They provide a pattern in the current context", "They permanently retrain its weights", "They increase the vocabulary size"]
+correct: 0
+why: "Few-shot examples are part of the input to this request."
+category: "Prompt Engineering"
+order: 27
+---
+Few-shot prompting gives a model a small set of demonstrations inside the prompt. The examples should illustrate the distinctions that matter to the task.
+
+Use “Missing cable → Packaging” and “Screen flickers → Hardware”. Then ask for a tag for “The battery overheats”. A useful instruction specifies the allowed labels and adds Other for cases that fall outside them.

@@ -1,0 +1,17 @@
+---
+id: 42
+title: "How tools get called"
+summary: "Trace a read-only order lookup."
+flow: ["Request", "Arguments", "Result"]
+task: "The tool times out. What should the assistant tell the customer?"
+solution: "Say that the current status could not be retrieved. A timeout gives no evidence that the order shipped."
+question: "Which component must enforce access to the order?"
+options: ["Application handling the tool", "Customer’s message", "Generated explanation"]
+correct: 0
+why: "Only the trusted application can check the authenticated customer against the order record."
+category: "Agentic AI"
+order: 41
+---
+A model can request a named function with structured arguments. The application validates the request, checks access, runs the function and returns its result. The function does the actual lookup.
+
+A customer asks about order 271. The assistant proposes lookup_order with ID 271. The application verifies that this order belongs to the signed-in customer. The tool returns “Packed”. The assistant can now report that status.

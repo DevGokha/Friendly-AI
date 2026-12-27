@@ -1,0 +1,17 @@
+---
+id: 33
+title: "Attention in context"
+summary: "See how a token draws on earlier words."
+flow: ["Query", "Weights", "Mixture"]
+task: "Swap the two weights. What is the new result?"
+solution: "The sum becomes 2 plus 4, or 6. These invented weights illustrate mixing. They cannot prove why a real model chose a word."
+question: "Which items are combined after weighting?"
+options: ["File names", "Learning rates", "Value vectors"]
+correct: 2
+why: "Attention uses query and key comparisons to determine how to combine values."
+category: "Large Language Models"
+order: 31
+---
+Attention lets a token combine information from other positions. A query is compared with keys to produce weights. The weights control how much each corresponding value contributes.
+
+Imagine reading “The dog chased the ball because it bounced.” A toy attention head assigns 0.8 to ball and 0.2 to dog. If the values are 10 and 5, their weighted sum is 8 plus 1, or 9. Real heads combine vectors and often many positions.

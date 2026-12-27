@@ -1,0 +1,19 @@
+---
+id: 5
+category: "RAG"
+title: "Chat with a document"
+summary: "Trace an answer back to a library handbook."
+flow: ["Question", "Find text", "Answer"]
+task: "Ask ‘What is the late fee?’ Decide what the assistant should say using only these two sections."
+solution: "Neither section mentions a fee. The assistant should say the fee is unspecified and suggest checking the full borrowing policy."
+question: "What should you check first if the answer quotes the wrong rule?"
+options: ["The font size", "The reply length", "Which passage the app retrieved"]
+correct: 2
+why: "Inspect the retrieved text to distinguish a search error from a writing error."
+order: 35
+---
+Imagine a college handbook with two sections. Section A says ‘Students may borrow three books for 14 days.’ Section B says ‘The reading room closes at 6 pm.’ You ask how long you can keep a book.
+
+Retrieval-augmented generation (RAG) combines search with writing. The app splits the handbook into sections and indexes them. Search selects the passage most relevant to your question. The language model receives that passage along with the question.
+
+A grounded reply is ‘You can keep a book for 14 days (section A).’ Open the cited passage to verify it. If search returned only section B, the model would lack the borrowing rule.

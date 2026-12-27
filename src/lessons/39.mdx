@@ -1,0 +1,17 @@
+---
+id: 38
+title: "Combine keyword and meaning search"
+summary: "Find a repair note using an exact part code."
+flow: ["Query", "Two searches", "Merged list"]
+task: "Should a highly similar note for P71 outrank a relevant note for P17?"
+solution: "Prefer the relevant P17 note. Treat a confirmed equipment ID as a filter when accuracy depends on the model."
+question: "What clue most strongly benefits from exact matching?"
+options: ["Too hot versus overheating", "P17", "A vague description of noise"]
+correct: 1
+why: "Short identifiers can differ by one character even when nearby text is nearly identical."
+category: "RAG"
+order: 37
+---
+Keyword search is useful for exact strings such as equipment codes. Embedding search can match paraphrases even when few words overlap. Hybrid search combines their candidates.
+
+For “P17 motor too hot”, keyword search finds a parts list for P17. Meaning search finds “Drive unit overheating” for another model. A repair note titled “P17 thermal shutdown” may fit both needs. Check the model code before ranking passages.

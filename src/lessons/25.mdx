@@ -1,0 +1,17 @@
+---
+id: 24
+title: "Count words in a review"
+summary: "Build your first text feature vector."
+flow: ["Review", "Count", "Vector"]
+task: "Encode “slow but helpful” and compare it with the second review."
+solution: "It also gives [0, 1, 1]. This representation loses word order and may miss a change in emphasis."
+question: "What does the second position count?"
+options: ["The second word of the review", "Total words", "Occurrences of helpful"]
+correct: 2
+why: "Positions follow the chosen vocabulary order."
+category: "Natural Language Processing"
+order: 19
+---
+A bag of words represents text using counts in a fixed vocabulary. Fixing the order of the vocabulary makes two reviews easy to compare.
+
+Use the vocabulary fast, helpful, slow. The review “fast fast helpful” becomes [2, 1, 0]. “Helpful but slow” becomes [0, 1, 1] after lowercasing and ignoring words outside the vocabulary.

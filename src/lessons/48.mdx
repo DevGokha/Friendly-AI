@@ -1,0 +1,17 @@
+---
+id: 47
+title: "Agriculture · Inspect leaf photos"
+summary: "Recognize when a camera shortcut fools a model."
+flow: ["Leaf photo", "Screening", "Field review"]
+task: "How could you test whether the background matters while keeping the leaf unchanged?"
+solution: "Photograph the same leaf against different backgrounds with similar lighting. Large changes in the score suggest a shortcut worth investigating."
+question: "Which test best represents a new farm?"
+options: ["Copies of training photographs", "Images from a held-out farm", "Only photos with black backgrounds"]
+correct: 1
+why: "A separate location tests variation in real collection conditions."
+category: "AI across industries"
+order: 47
+---
+A photo classifier might help field teams prioritize visibly damaged leaves for inspection. A photo alone may not establish the cause of a mark. Use labels that describe what reviewers actually observed.
+
+Suppose every spotted leaf was photographed on black paper and every clear leaf outdoors. A model could rely on background colour. Photograph both groups in varied settings and hold out entire farms for a realistic evaluation.

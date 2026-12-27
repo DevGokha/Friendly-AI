@@ -1,0 +1,17 @@
+---
+id: 15
+title: "Catch overfitting and data leaks"
+summary: "Design a fair test for a ticket classifier."
+flow: ["Past tickets", "Train", "Future test"]
+task: "Design a split for a system that will classify next month’s tickets."
+solution: "Train on older conversations, keep whole threads together and evaluate on later unseen threads. Remove all fields added after routing."
+question: "Which field leaks the outcome?"
+options: ["Customer’s first message", "Time of submission", "Final team assignment"]
+correct: 2
+why: "The final team is known only after routing."
+category: "Machine Learning"
+order: 9
+---
+A model can memorize training examples and struggle on new ones. This is overfitting. Leakage happens when information unavailable at prediction time sneaks into training or evaluation.
+
+A support model predicts the right team for 99 of 100 training tickets but only 65 of 100 fresh tickets. Investigate the gap. A resolution note naming the team would leak the answer. Copies of the same conversation across both sets can also inflate test scores.

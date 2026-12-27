@@ -1,0 +1,17 @@
+---
+id: 28
+title: "How images emerge from noise"
+summary: "Follow a simplified diffusion process."
+flow: ["Noise", "Denoising", "Picture"]
+task: "Keep the prompt and settings fixed but change the random seed. What might change?"
+solution: "The initial noise changes, so the mug shape, lighting or layout may vary. The prompt still provides the same guidance."
+question: "What does a seed help control?"
+options: ["The random starting conditions", "The copyright status of an image", "The number of words in the prompt"]
+correct: 0
+why: "A seed initializes the random process used to generate a sample."
+category: "Generative AI"
+order: 24
+---
+During training, a diffusion model learns from examples with noise added at different strengths. One common training objective is predicting the noise that was added.
+
+During generation, a sampler begins with random noise and takes repeated steps guided by a learned model. A prompt such as “a blue mug beside a lemon” guides the composition. Many systems do this in a compressed representation before decoding the image.

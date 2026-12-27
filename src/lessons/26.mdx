@@ -1,0 +1,17 @@
+---
+id: 25
+title: "Recognize intent and details"
+summary: "Turn a booking request into structured data."
+flow: ["Message", "Intent", "Details"]
+task: "Parse “Show buses to Jaipur tomorrow”. What should the assistant ask next?"
+solution: "The intent is bus search, destination Jaipur and date tomorrow. Ask for the origin and resolve the date against the user’s local day."
+question: "Which phrase changes the intent?"
+options: ["To Jaipur", "Cancel my ticket", "At noon"]
+correct: 1
+why: "Cancel describes an action, while the others supply details."
+category: "Natural Language Processing"
+order: 20
+---
+Intent describes what a person wants to do. Entities are specific details such as a city or time. A travel assistant needs both before it can construct a search.
+
+In “Find trains from Pune to Mumbai on Friday”, the intent is searching trains. Pune is the origin and Mumbai is the destination. Recognizing two city names alone would leave the direction unclear.
