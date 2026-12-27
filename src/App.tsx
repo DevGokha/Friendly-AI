@@ -1,3 +1,5 @@
+import Games from './Games'
+import {Gamepad2} from 'lucide-react'
 import Install from './Install'
 import React,{useState,useEffect} from 'react'
 import {Bookmark,BookOpen,ChartNoAxesColumn,Clock3,Search,CheckCircle2,Play,Download,Upload,Sun,Moon,FlaskConical} from 'lucide-react'
@@ -19,6 +21,7 @@ function Lab(){
 }
 export default function App({lessons,children}:{lessons:Lesson[],children:React.ReactNode}){
  const [data,set]=useState(initial), [page,go]=useState('learn'),[q,search]=useState(''),[cat,pick]=useState('All topics'),[ans,answer]=useState(-1),[msg,say]=useState(''),[ready,init]=useState(false)
+ const gaming=page==='games'||page.startsWith('game-')
  const count=lessons.length, item=lessons.find(l=>'lesson-'+l.id===page), progress=page==='progress',saved=page==='saved'
  useEffect(()=>{
  try{set(validate(JSON.parse(localStorage.friendlyAI||localStorage.sprout||'null')||initial,count))}catch{say('Could not read your progress. Check your browser storage.')}
@@ -36,10 +39,10 @@ export default function App({lessons,children}:{lessons:Lesson[],children:React.
  return <button className="mark" aria-label={(on?'Unsave ':'Save ')+l.title} aria-pressed={on} onClick={()=>set({...data,saved:on?data.saved.filter(n=>n!==l.id):[...data.saved,l.id]})}><Bookmark size={19} fill={on?'#6747e6':'none'}/></button>}
  return <div className={data.dark?'shell night':'shell'}>
  <header><nav><a className="brand" href="#learn"><img width="38" src="/icon.svg" alt=""/>Friendly <em>AI</em></a>
- <div className="links"><a className={!saved&&!progress?'active':''} href="#learn"><BookOpen/>Tutorials</a><a className={saved?'active':''} href="#saved"><Bookmark/>Saved</a><a className={progress?'active':''} href="#progress"><ChartNoAxesColumn/>My progress</a></div>
+ <div className="links"><a className={!gaming&&!saved&&!progress?'active':''} href="#learn"><BookOpen/>Tutorials</a><a className={gaming?'active':''} href="#games"><Gamepad2/>Games</a><a className={saved?'active':''} href="#saved"><Bookmark/>Saved</a><a className={progress?'active':''} href="#progress"><ChartNoAxesColumn/>My progress</a></div>
  <Install/><button className="theme" aria-label="Toggle dark mode" onClick={()=>set({...data,dark:!data.dark})}>{data.dark?<Sun/>:<Moon/>}</button></nav></header>
  <main>{msg&&<p role="status">{msg} <button onClick={()=>say('')}>Dismiss</button></p>}
- {item?<section key={item.id}>
+ {gaming?<Games key={page} page={page}/>:item?<section key={item.id}>
  <div className="line"><a href="#learn">All tutorials</a>{mark(item)}</div><small>{item.category} · Lesson {item.order+1} of {count}</small><h1>{item.title}</h1>
  <div className="steps"><div className={"pic c"+item.order%3}><Art id={item.id}/></div><div className="flow">{item.flow.map(f=><b key={f}>{f}</b>)}</div></div>
  <div className="copy"><style>{'.copy #text-'+item.id+'{display:block}'}</style>{children}</div>

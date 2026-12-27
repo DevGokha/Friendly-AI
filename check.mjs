@@ -11,3 +11,17 @@ for(const f of files){
 }
 assert(files.length===50&&topics.size===11&&files.every((_,i)=>orders.has(i))&&files.every((_,i)=>ids.has(i)))
 console.log(files.length+' lessons checked')
+
+const {makeRound,adjacent}=await import('./src/gameLogic.mts')
+for(let i=0;i<5;i++){
+ const {walls,best}=makeRound(i)
+ assert.equal(best[0],0)
+ assert.equal(best.at(-1),24)
+ assert(best.every((cell,n)=>!walls.includes(cell)&&(!n||adjacent(best[n-1],cell))))
+ console.log('Maze',i+1,best.length-1,'moves')
+ for(let n=0;n<100;n++){
+  const {points}=makeRound(i)
+  assert(points.length===9 && points[2].radius<points[3].radius)
+  assert(points.some(p=>p.blue)&&points.some(p=>!p.blue))
+ }
+}
