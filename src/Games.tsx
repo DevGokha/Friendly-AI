@@ -1,3 +1,4 @@
+import {Library,Stage,entries} from './arcade/Arcade'
 import Sprint,{SprintBanner} from './Sprint'
 import {makeRound,adjacent} from './gameLogic.mts'
 import {useState} from 'react'
@@ -63,9 +64,10 @@ export default function Games({page}:{page:string}){
   return items
  }
  if(page==="game-sprint")return <Sprint/>
+ if(entries.some(([id])=>'game-'+id===page))return <Stage id={page.slice(5)}/>
  if(!game)return <div className="arcade">
  <small><Gamepad2/> Learning arcade</small><h1>AI games</h1>
- <SprintBanner/><h2 className="sub">Skill challenges</h2><p>Earn three stars in five rounds to unlock the next difficulty.</p>
+ <SprintBanner/><Library/><h2 className="sub">Skill challenges</h2><p>Earn three stars in five rounds to unlock the next difficulty.</p>
  <div className="cards">{games.map((g,i)=><article key={g.key}><a href={'#game-'+g.key}><Cover id={i}/><div className="info"><div className="line"><strong className={'c'+i}>{g.topic}</strong><span><Trophy/>Best {record(g.key)}/5</span></div><h3>{g.title}</h3><p>{g.desc}</p><span className="primary">Play game</span></div></a></article>)}</div>
  </div>
  const robot=game.key==='robot',classify=game.key==='class',note=deck[round]

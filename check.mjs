@@ -47,3 +47,14 @@ for(let tier=1;tier<=2;tier++)for(let i=0;i<5;i++){
  assert.equal(best.reduce((i,n)=>n===stops[i]?i+1:i,0),tier)
 }
 console.log('10 Sprint stages and 15 maze routes checked')
+
+import {recognize,references,policy,traffic,chooseLane,breed} from './src/arcade/logic.mts'
+for(const [key,points] of Object.entries(references))assert.equal(recognize(points),key)
+for(const [n,weight] of [1,1.4,.7].entries()){
+ const path=policy(n+3,10,-10)
+ assert.equal(path.at(-1),(n+3)**2-1)
+ assert.ok(traffic(n,weight).every(h=>Math.max(h.x,h.y)<=6))
+}
+assert.equal(chooseLane([[0,1],[1,2]],1),2)
+assert.ok(breed([6,4],7).includes(7))
+console.log('Arcade simulations passed')
