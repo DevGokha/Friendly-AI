@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "astro build && node offline.mjs",
+    "build": "astro build && node offline.mjs && node worker-build.mjs",
     "preview": "astro preview",
     "start": "astro dev",
     "test": "node check.mjs"
@@ -16,10 +16,13 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
     "@astrojs/react": "^4.4.2",
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "astro": "^5.18.2",
+    "esbuild": "^0.25.12",
     "lucide-react": "^1.96.0",
     "pagefind": "^1.6.0",
     "react": "^19.3.1",

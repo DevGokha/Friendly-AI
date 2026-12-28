@@ -1,3 +1,4 @@
+import {store} from '../account.mts'
 import {useState} from 'react'
 import {Pencil,Network,Bot,MessageSquareText,Puzzle,ScatterChart,ScanEye,Car,Factory,Dna,Heart,Map,ChartLine,Workflow,Brush,Search,Building,Brain,Star,Lock,RotateCcw} from 'lucide-react'
 import {Sketch,Vision,FactoryGame,Clusters} from './Visual'
@@ -28,7 +29,7 @@ export const entries=[
 ] as const
 const labels=['Beginner','Medium','Advanced']
 function read(key:string){
- try{return Math.min(3,Math.max(0,Number(localStorage.getItem('lab-'+key))||0))}catch{return 0}
+ try{return Math.min(3,Math.max(0,Number(store.getItem('lab-'+key))||0))}catch{return 0}
 }
 export function Library(){
  const [filter,set]=useState('All'),[term,search]=useState('')
@@ -48,7 +49,7 @@ export function Stage({id}:{id:string}){
  function win(msg:string){
   const stars=Math.max(n+1,best)
   save(stars);show(msg)
-  try{localStorage.setItem('lab-'+id,String(stars))}catch{}
+  try{store.setItem('lab-'+id,String(stars))}catch{}
  }
  return <section className="lab"><div className="line"><a href="#games">All games</a><span><Star fill="#ffca46"/>{best}/3 stars</span></div>
  <small><Icon/>{labels[d]}</small><h1>{title}</h1>

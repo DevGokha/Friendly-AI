@@ -1,3 +1,4 @@
+import {store} from './account.mts'
 export const names=['First light','Neon docks','Twin peaks','Solar drift','Mirror bay','Signal switch','Nova pass','Prism storm','Orbit rush','Last transmission']
 export function stage(n:number){
  const count=10+n
@@ -21,7 +22,7 @@ export function rank(n:number,hits:number){
  return hits<goal?0:hits===count?3:hits>=Math.ceil(count*.85)?2:1
 }
 export function records(){
- try{const a=JSON.parse(localStorage.getItem('friendly-sprint')||'[]')
+ try{const a=JSON.parse(store.getItem('friendly-sprint')||'[]')
  return names.map((_,i)=>Number.isInteger(a[i])&&a[i]>=0&&a[i]<=3?a[i]:0)}
  catch{return names.map(()=>0)}
 }

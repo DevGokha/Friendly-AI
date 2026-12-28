@@ -1,0 +1,49 @@
+header nav{gap:clamp(8px,2vw,30px)}
+.navIcon,.accountLink,.drawerHead button,.avatar{display:grid;place-items:center;flex:none;border-radius:50%;width:40px;height:40px}
+.navIcon:hover,.accountLink{background:color-mix(in srgb,var(--accent) 11%,var(--paper));color:var(--accent)}
+.navIcon svg:not(.art),.accountLink svg:not(.art){width:23px;height:23px}
+.drawer{background:var(--paper);color:var(--ink);width:min(378px,92vw);height:100dvh;max-height:none;max-width:none;margin:0;border:0;padding:0;overflow:auto}
+.drawer[open]{animation:enterMenu .22s ease-out}
+.drawer::backdrop{background:#0e0c24a6;backdrop-filter:blur(3px)}
+body:has(.drawer[open]){overflow:hidden}
+@keyframes enterMenu{from{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.drawer[open]{animation:none}}
+.drawerBody{min-height:100%;padding-bottom:24px}
+.drawerHead,.profileTop{background:radial-gradient(circle at 85% 0%,#6543bd,transparent 70%),#241c4b;color:white}
+.drawerHead,.drawerHead a,.drawerBody>a,.drawerBody>button,.profileLinks a,.accountActions,.accountActions>*{display:flex;align-items:center;gap:14px}
+.drawerHead{padding:28px 16px 26px 22px;justify-content:space-between}
+.drawerHead a{font-size:20px;font-weight:750;overflow-wrap:anywhere;min-width:0}
+.drawerHead small{display:block;color:#edeaff;font-size:12px;letter-spacing:0;text-transform:none;font-weight:400}
+.drawerHead button{background:#ffffff19;color:white}
+.avatar{width:48px;height:48px;background:#f1ebff;color:#613ad1;font-size:23px;font-weight:800}
+.avatar svg:not(.art){width:65%;height:65%}
+.drawerBody h3{font-size:19px;font-weight:750;margin:24px 24px 10px}
+.drawerBody>a,.drawerBody>button,.profileLinks a{padding:14px;margin:2px 10px;width:calc(100% - 20px);border-radius:12px;font-weight:550}
+.drawerBody>a svg:last-child,.profileLinks svg:last-child{margin-left:auto;color:var(--muted);width:16px}
+.drawerBody>a:hover,.drawerBody>button:hover,.profileLinks a:hover,.drawerBody [aria-current]{background:color-mix(in srgb,var(--accent) 10%,var(--paper));color:var(--accent)}
+.drawerBody hr{border-color:var(--line);margin:16px 0}
+.accountPage{max-width:560px;margin:28px auto;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-align:center;padding:0 0 22px}
+.profileTop{padding:28px 22px}
+.accountPage .avatar{width:64px;height:64px;margin:auto}
+.accountPage h1{font-size:30px;letter-spacing:-1px;line-height:1.2;margin:14px 0 8px;overflow-wrap:anywhere;color:white}
+.accountPage p{font-size:15px;margin:8px 0}
+.accountPage .profileTop p{color:#efeaff;margin:0}
+.accountPage form{display:grid;gap:16px;padding:24px;text-align:left}
+.accountPage form a,.accountPage form button{text-align:center;justify-content:center;font-weight:600}
+.accountPage form a,.accountActions button,.accountActions a:not(.primary),.syncNote button{color:var(--accent)}
+.accountPage input:not([type=checkbox]){display:block;width:100%;padding:12px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.accountPage button:disabled{opacity:.6}
+.copyGuest{display:flex;align-items:center;gap:10px}
+.copyGuest input{height:18px;width:18px;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 10px;font-size:13px}
+.stats a+a{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:22px;color:var(--accent)}
+.accountActions{justify-content:center;gap:24px;margin:18px 0}
+.accountActions>*{gap:6px;font-weight:650}
+.profileLinks{border-top:1px solid var(--line);padding-top:12px}
+.accountPage .cloud,.syncNote,.accountPage [role=alert]{padding:6px 20px;color:var(--muted)}
+.cloud svg{display:inline;vertical-align:middle}
+.syncNote{position:fixed;bottom:16px;right:12px;max-width:90%;border-radius:16px;background:var(--paper);box-shadow:0 2px 24px #20124526;z-index:10}
+@media(max-width:1020px){header nav{flex-wrap:wrap;height:auto;gap:8px;padding-top:10px}header nav .links{order:3;width:100%;justify-content:space-between;height:46px;gap:3px}header nav .brand{margin-right:auto}header nav .theme,header nav .install+.theme,header nav .install{margin-left:0}}
+@media(max-width:520px){header nav{gap:5px;width:95%}.navIcon,.accountLink{width:34px;height:34px}header nav .install{width:34px;height:34px;overflow:hidden;font-size:0;gap:0;padding:7px}header nav .install svg:not(.art){display:block;flex:none}header nav .links a{font-size:13px;gap:4px}}
+@media(max-width:370px){header nav .brand img,header nav .links a svg{display:none}}

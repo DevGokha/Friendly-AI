@@ -1,3 +1,4 @@
+import {store} from './account.mts'
 import {Library,Stage,entries} from './arcade/Arcade'
 import Sprint,{SprintBanner} from './Sprint.tsx'
 import {makeRound,adjacent} from './gameLogic.mts'
@@ -48,7 +49,7 @@ function Cover({id}:{id:number}){
  </div>
 }
 function record(key:string){
- try{return Number(localStorage.getItem('friendly-best-'+key))||0}catch{return 0}
+ try{return Number(store.getItem('friendly-best-'+key))||0}catch{return 0}
 }
 export default function Games({page}:{page:string}){
  const game=games.find(g=>'game-'+g.key===page)
@@ -81,7 +82,7 @@ export default function Games({page}:{page:string}){
   const total=score+Number(ok)
   setFeedback((ok?'You earned a star! ':'No star this time. ')+why)
   setScore(total)
-  if(total>best){setBest(total);try{localStorage.setItem('friendly-best-'+key(tier),String(total))}catch{}}
+  if(total>best){setBest(total);try{store.setItem('friendly-best-'+key(tier),String(total))}catch{}}
  }
  function step(n:number){
   const route=[...path,n];setPath(route)

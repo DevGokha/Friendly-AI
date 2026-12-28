@@ -1,3 +1,4 @@
+import {store} from './account.mts'
 import {useState,useRef,useEffect} from 'react'
 import {Lock,Star,Pause,Play,Volume2,VolumeX,Trophy} from 'lucide-react'
 import {stage,rank,names,records,waves} from './sprint.mts'
@@ -82,7 +83,7 @@ export default function Sprint(){
      const earned=state.lives?rank(level,state.hits):0
      if(earned>scores[level]){
       const updated=scores.slice();updated[level]=earned;save(updated)
-      try{localStorage.setItem('friendly-sprint',JSON.stringify(updated))}catch{}
+      try{store.setItem('friendly-sprint',JSON.stringify(updated))}catch{}
      }
      change(earned?'won':'lost')
      return
