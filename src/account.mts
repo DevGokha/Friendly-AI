@@ -3,6 +3,7 @@ export let learner:Learner|null=null
 export async function api(op:string,body:object={}){
  const r=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',keepalive:true,signal:AbortSignal.timeout(12000)})
  if(!r.headers.get('Content-Type')?.includes('application/json'))throw Error('Connect to the latest Friendly AI site to use accounts.')
+ if(r.status===401)window.dispatchEvent(new Event('signed-out'))
  const result=await r.json()
  if(!r.ok)throw Error(result.error)
  return result
@@ -24,9 +25,9 @@ export async function flush(){
 }
 export function activate(user:Learner|null){learner=user;dirty={}}
 export const store={
- getItem(key:string){return learner?learner.values[key]??null:localStorage.getItem(key)},
+ getItem(key:string){return learner?.values[key]??null},
  setItem(key:string,value:string){
-  if(!learner){localStorage.setItem(key,value);return}
+  if(!learner)return
   if(learner.values[key]===value)return
   learner.values[key]=value;dirty[key]=value
   void flush().catch(()=>{})

@@ -1,0 +1,6 @@
+---
+const entries = Object.values(import.meta.glob('../lessons/*.mdx',{eager:true})).sort((a:any,b:any)=>a.frontmatter.order-b.frontmatter.order)
+---
+<div id="catalog" data-lessons={JSON.stringify(entries.map((a:any)=>a.frontmatter))}>
+{entries.map(({Content,frontmatter}:any)=><div id={'text-'+frontmatter.id}><Content/></div>)}
+</div>

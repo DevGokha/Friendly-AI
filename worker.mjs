@@ -65,10 +65,11 @@ async function account(req,db,url){
   return reply({},cookie('session','',0))
  }
  const user=session?await stmt('SELECT id,name FROM learners JOIN sessions ON learner=id WHERE token=? AND expires>?',session,now).first():null
- if(op==='me'){
+ if(op==='library'&&!user)fail('Sign in to continue.',401)
+ if(op==='library'||op==='me'){
   if(!user)return reply(null)
   const rows=await stmt('SELECT field,value FROM learning WHERE learner=?',user.id).all()
-  return reply({...user,values:Object.fromEntries(rows.results.map(x=>[x.field,x.value]))})
+  return reply({...user,html:op==='library'?LESSON_HTML:undefined,values:Object.fromEntries(rows.results.map(x=>[x.field,x.value]))})
  }
  if(!user||user.id!==body.id)fail('Please sign in again.',401)
  if(op==='rename')await stmt('UPDATE learners SET name=? WHERE id=?',nameOf(body.name),user.id).run()
@@ -84,7 +85,11 @@ export default {async fetch(req,env){
  if(url.pathname.startsWith('/api/')){
   try{return await account(req,env.DB,url)}catch(e){if(e instanceof Response)return e;return Response.json({error:'Unable to complete this request. Please try again.'},{status:500,headers:{'Cache-Control':'no-store'}})}
  }
+ if(url.pathname.startsWith('/_astro/App.')&&url.pathname.endsWith('.js')){
+  const token=(req.headers.get('Cookie')||'').split(/; */).find(v=>v.startsWith('__Host-session='))?.split('=')[1]
+  if(!token||!await env.DB.prepare('SELECT learner FROM sessions WHERE token=? AND expires>?').bind(token,Date.now()).first())return new Response('Sign in required',{status:401,headers:{'Cache-Control':'no-store'}})
+ }
  const file=assets[url.pathname==='/'?'/index.html':url.pathname]
  if(!Array.isArray(file))return new Response('Not found',{status:404})
- return new Response(Uint8Array.from(atob(file[1]),c=>c.charCodeAt(0)),{headers:{'Content-Type':file[0],'Cache-Control':'no-cache'}})
+ return new Response(Uint8Array.from(atob(file[1]),c=>c.charCodeAt(0)),{headers:{'Content-Type':file[0],'Cache-Control':url.pathname.startsWith('/_astro/App.')?'private, no-store':'no-cache'}})
 }}

@@ -1,12 +1,12 @@
 # Friendly AI
 
-Run with Node 24 and npm. Install dependencies with `npm ci`. Run `npm start` for guest-mode development. Use `npm test`, `npm run build` and `node test-accounts.mjs` to check the games and exercise the bundled Worker with an isolated SQLite database.
+Run with Node 24 and npm. Install dependencies with `npm ci`. Run `npm start` to preview the sign-in page. Use `npm test`, `npm run build` and `node test-accounts.mjs` to check the games and exercise the bundled Worker with an isolated SQLite database.
 
-Deploy dist/server/index.js as an ES module Worker with the D1 binding DB. Apply migrations under drizzle in order. The build includes the public assets in dist/client. Serving dist/client alone gives guest access only. Use HTTPS for passkeys and app installation. The installed app caches public lessons and games.
+Deploy dist/server/index.js as an ES module Worker with the D1 binding DB. Apply migrations under drizzle in order. The build includes the public assets in dist/client. Only the sign-in screen works without the Worker. Use HTTPS for passkeys and app installation. The installed app caches the sign-in page. Lesson HTML and the game bundle require an active session.
 
 Edit individual lessons in src/lessons. Keep IDs stable and consecutive from zero. The order field controls navigation independently of the saved ID. Update src/Practice.tsx when moving exercises and adjust check.mjs for additional lessons or topics. The correct answer is a zero-based index. Add an illustration to src/Art.tsx for each new lesson. Run npm test before release.
 
-Guests keep progress and bookmarks in localStorage. Signed-in profiles use discoverable passkeys and a server session. Sign in on the original site domain using the same passkey. There is no email recovery. Display names are editable and need not be unique. Account data includes the display name, public credential, bookmarks, progress, theme and game scores. Sign out before sharing a device. Account sync requires connectivity. Offline launches use guest mode. Export a lesson backup from My progress before switching browsers.
+Sign-in is required. Existing browser activity may be imported during registration. Signed-in profiles use discoverable passkeys and a server session. Sign in on the original site domain using the same passkey. There is no email recovery. Display names are editable and need not be unique. Account data includes the display name, public credential, bookmarks, progress, theme and game scores. Sign out before sharing a device. Account sync requires connectivity. Offline launches stay on the sign-in screen. Export a lesson backup from My progress before switching browsers.
 
 The illustrations in public/reader.svg and the app icon were created for this project. Library icons and runtime software retain their licenses in public/THIRD-PARTY-NOTICES.txt. No public reuse license has been selected for the custom code or course material.
 

@@ -1,5 +1,5 @@
 import {Drawer,Profile,SyncNotice} from './Account.tsx'
-import {learner,activate,api,store} from './account.mts'
+import {learner,store} from './account.mts'
 import {CircleUserRound} from 'lucide-react'
 import Games from './Games'
 import {Gamepad2} from 'lucide-react'
@@ -23,33 +23,14 @@ function Lab(){
  <div aria-live="polite">{([['Free for lunch?',18],['Your free event ticket',64],['Claim your prize now',82]] as const).map(([t,s])=><div className="mail" key={s}>{t} · {s/100}<b>{s>=limit?'Spam':'Inbox'}</b></div>)}</div></aside>
 }
 type Input={lessons:Lesson[],children:React.ReactNode}
-export default function App(props:Input){
- const [identity,setIdentity]=useState('starting')
- async function refresh(){
-  const current=await api('me')
-  activate(current)
-  setIdentity(current?.id||'guest')
- }
- useEffect(()=>{
-  refresh().catch(()=>setIdentity('guest'))
-  const changed=()=>{if(localStorage.getItem('account-event'))location.reload()}
-  const onStorage=(e:StorageEvent)=>{if(e.key==='account-event')changed()}
-  window.addEventListener('storage',onStorage)
-  return()=>window.removeEventListener('storage',onStorage)
- },[])
- const update=async()=>{await refresh();try{localStorage.setItem('account-event',String(Date.now()))}catch{}}
- return <Learning key={identity} {...props} refresh={update} starting={identity==='starting'}/>
-}
-function Learning({lessons,children,refresh,starting}:Input&{refresh:()=>Promise<void>,starting:boolean}){
-
-
+export default function App({lessons,children,refresh}:Input&{refresh:()=>Promise<void>}){
  const [data,set]=useState(initial), [page,go]=useState('learn'),[q,search]=useState(''),[cat,pick]=useState('All topics'),[ans,answer]=useState(-1),[msg,say]=useState(''),[ready,init]=useState(false)
  const account=['profile','login','signup'].includes(page)
  const gaming=page==='games'||page.startsWith('game-')
  const count=lessons.length, item=lessons.find(l=>'lesson-'+l.id===page), progress=page==='progress',saved=page==='saved'
  useEffect(()=>{
- if(starting)return
- try{set(validate(JSON.parse(store.getItem('friendlyAI')||(!learner&&localStorage.sprout)||'null')||initial,count))}catch{say('Could not read your progress. Check your browser storage.')}
+
+ try{set(validate(JSON.parse(store.getItem('friendlyAI')||'null')||initial,count))}catch{say('Could not read your progress. Check your browser storage.')}
  function sync(){const name=location.hash.slice(1)||'learn';go(name);answer(-1);search('');window.scrollTo(0,0)
  const current=lessons.find(l=>'lesson-'+l.id===name)
  if(current)set(d=>({...d,last:current.id}))}

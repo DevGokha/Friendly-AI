@@ -12,7 +12,16 @@ const app=(await import('data:text/javascript;base64,'+readFileSync('dist/server
 const origin='https://learn.example.org'
 const api=(op,body={},cookie='',source=origin)=>app.fetch(new Request(origin+'/api/'+op,{method:'POST',headers:{Origin:source,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify(body)}),{DB})
 const page=await app.fetch(new Request(origin),{DB})
-assert.match(await page.text(),/Friendly AI/)
+const home=await page.text()
+assert.match(home,/Friendly AI/)
+assert.match(home,/Sign up/)
+assert.doesNotMatch(home,/Continue as guest|My progress|id="text-|#saved|#games/)
+assert.equal((await api('library')).status,401)
+assert.equal((await app.fetch(new Request(origin+'/library/index.html'),{DB})).status,404)
+const manifest=readFileSync('dist/client/sw.js','utf8')
+assert.doesNotMatch(manifest,/library|_astro\/App\./)
+const appPath=readFileSync('dist/server/index.js','utf8').match(/\/_astro\/App\.[a-zA-Z0-9_-]+\.js/)[0]
+assert.equal((await app.fetch(new Request(origin+appPath),{DB})).status,401)
 assert.equal((await api('save')).status,401)
 assert.equal((await api('me',{},'','https://other.example.org')).status,403)
 assert.equal(await (await api('me')).json(),null)
@@ -30,6 +39,10 @@ for(const id of ['a','b']){
  db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(id,id,Date.now()+60000)
 }
 const a='__Host-session=a',b='__Host-session=b'
+const signedIn=await (await api('library',{},a)).json()
+assert.ok(signedIn.html.includes('data-lessons='))
+assert.equal(signedIn.html.match(/id="text-\d+"/g)?.length,50)
+assert.equal((await app.fetch(new Request(origin+appPath,{headers:{Cookie:a}}),{DB})).status,200)
 const values={'lab-draw':'2',friendlyAI:JSON.stringify({done:[0],saved:[1],last:0,dark:false})}
 assert.equal((await api('save',{id:'a',values},a)).status,200)
 assert.equal((await api('save',{id:'a',values},b)).status,401)
@@ -39,4 +52,6 @@ assert.deepEqual(await (await api('me',{},a)).json(),{name:'Sam',id:'a',values})
 assert.deepEqual((await (await api('me',{},b)).json()).values,{})
 await api('logout',{},a)
 assert.equal(await (await api('me',{},a)).json(),null)
-console.log('Account routes, profile changes, isolation, sign out and database checks passed')
+assert.equal((await api('library',{},a)).status,401)
+assert.equal((await app.fetch(new Request(origin+appPath,{headers:{Cookie:a}}),{DB})).status,401)
+console.log('Gate, account routes, profile changes, isolation, sign out and database checks passed')
