@@ -1,5 +1,5 @@
 import {readdirSync,writeFileSync} from 'node:fs'
-const files=['/',...readdirSync('dist',{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>x.parentPath.slice(4)+'/'+x.name).filter(x=>x!='/sw.js')]
+const files=['/',...readdirSync('dist',{recursive:true,withFileTypes:true}).filter(x=>x.isFile()).map(x=>x.parentPath.slice(4).replaceAll('\\','/')+'/'+x.name).filter(x=>x!='/sw.js')]
 writeFileSync('dist/sw.js',`
 const id='friendly-${Date.now()}';
 self.oninstall=e=>e.waitUntil(caches.open(id).then(c=>c.addAll(${JSON.stringify(files)}).then(()=>self.skipWaiting())))

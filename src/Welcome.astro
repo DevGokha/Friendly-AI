@@ -1,0 +1,70 @@
+<style is:inline>
+  #welcome:not([open]){display:none}
+  #welcome[open]{position:fixed;inset:0;margin:0;padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden;display:grid;place-items:center;color:white;background:radial-gradient(ellipse at 50% 44%,#7650ec,#44259e 55%,#20114f);animation:welcomeOut .35s 1.65s ease-in both}
+  #welcome::backdrop{background:transparent}
+  #welcome .glow{position:absolute;width:90vmin;height:90vmin;border-radius:50%;background:radial-gradient(circle,#baafff55,transparent 68%);animation:welcomeGlow 1.7s ease-out both}
+  #welcome .brand{position:relative;text-align:center;font:800 min(11vw,8vh,54px)/1.1 system-ui,sans-serif;letter-spacing:-.055em}
+  #welcome .brand span{color:#adffe9}
+  #welcome svg{display:block;width:min(76vw,55vh,320px);height:auto;margin:auto}
+  #welcome .bot,#welcome .orbit,#welcome .brand div,#welcome use{transform-origin:center;animation:welcomeRise .68s cubic-bezier(.2,.85,.34,1.22) both}
+  #welcome .brand div{animation-delay:.26s}
+  #welcome .eyes{transform-origin:140px 99px;animation:welcomeBlink .2s .9s}
+  #welcome .orbit{animation:welcomeSpin 1.85s ease-out both}
+  #welcome use{transform-box:fill-box;animation-delay:.52s}
+  #welcome use:last-child{animation-delay:.72s}
+  #welcome button{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:28px;border:1px solid #ffffff60;background:#24124d44;color:white;font:500 14px system-ui;cursor:pointer}
+  #welcome button:focus-visible{outline:2px solid white;outline-offset:3px}
+  @keyframes welcomeGlow{from{transform:scale(.35)}to{transform:scale(1.5)}}
+  @keyframes welcomeRise{from{opacity:0;transform:translateY(22px) scale(.72)}to{opacity:1;transform:none}}
+  @keyframes welcomeBlink{50%{transform:scaleY(.1)}}
+  @keyframes welcomeSpin{from{opacity:0;transform:rotate(-70deg) scale(.6)}to{opacity:1;transform:rotate(-14deg)}}
+  @keyframes welcomeOut{from{opacity:1}to{opacity:0}}
+  @media(prefers-reduced-motion:reduce){#welcome[open]{display:none}}
+</style>
+<dialog id="welcome" aria-label="Welcome to Friendly AI">
+  <div class="glow"></div>
+  <div class="brand">
+    <svg viewBox="0 0 280 190" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="shellLight" x2="0" y2="1">
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#d9ceff"/>
+        </linearGradient>
+        <path id="glint" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14"/>
+      </defs>
+      <g class="orbit" transform="rotate(-18 140 100)">
+        <ellipse cx="140" cy="100" rx="123" ry="42" stroke="#fff" stroke-opacity=".36"/>
+        <circle cx="17" cy="100" r="5" fill="#98ffe2"/>
+        <circle cx="255" cy="85" r="4" fill="#ffcd69"/>
+      </g>
+      <g class="bot">
+        <path d="M140 62V35" stroke="white" stroke-width="6"/>
+        <circle cx="140" cy="33" r="8" fill="#ffda86"/>
+        <rect x="67" y="86" width="146" height="36" rx="14" fill="#b6a3ff"/>
+        <rect x="76" y="55" width="128" height="96" rx="36" fill="url(#shellLight)"/>
+        <rect x="88" y="67" width="104" height="68" rx="27" fill="#281954"/>
+        <path class="eyes" d="M117 93v12m46-12v12" stroke="#94ffe8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M133 111q7 8 14 0" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g fill="#fff3ba"><use href="#glint" x="56" y="52"/><use href="#glint" x="224" y="145"/></g>
+    </svg>
+    <div>Friendly <span>AI</span></div>
+  </div>
+  <button type="button" autofocus>Skip intro →</button>
+</dialog>
+<script is:inline>
+  (() => {
+    const panel = document.getElementById('welcome')
+    if (!panel.showModal || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.remove()
+      return
+    }
+    const finish = () => panel.close()
+    const timer = setTimeout(finish, 2100)
+    panel.addEventListener('close', () => {
+      clearTimeout(timer)
+      panel.remove()
+    }, {once:true})
+    panel.querySelector('button').onclick = finish
+    panel.showModal()
+  })()
+</script>

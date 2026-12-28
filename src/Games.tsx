@@ -1,5 +1,5 @@
 import {Library,Stage,entries} from './arcade/Arcade'
-import Sprint,{SprintBanner} from './Sprint'
+import Sprint,{SprintBanner} from './Sprint.tsx'
 import {makeRound,adjacent} from './gameLogic.mts'
 import {useState} from 'react'
 import {Bot,Flag,RotateCcw,Check,Search,Trophy,Gamepad2,Star,Undo2} from 'lucide-react'
