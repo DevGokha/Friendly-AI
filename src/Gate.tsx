@@ -108,7 +108,7 @@ export default function Gate(){
   <div className="wordmark"><img src="/icon.svg" alt="" width="40" height="40"/>Friendly <span>AI</span></div>
   <div className="switcher"><a href="#login" aria-current={!signup?'page':undefined}>Sign in</a><a href="#signup" aria-current={signup?'page':undefined}>Sign up</a></div>
   <h1>{signup?'Create your account':'Welcome back'}</h1>
-  {settings?<><p>Choose a sign-in method. Your first sign-in creates your profile.</p>
+  {settings?<><p>Use the same sign-in method each time to keep your progress.</p>
   <Providers key={signup?'signup':'login'} settings={settings} blocked={busy} working={wait} complete={async()=>{
    await refresh()
    try{localStorage.setItem('account-event',String(Date.now()))}catch{}

@@ -18,8 +18,10 @@ Robot Route, Guess the Class and Fact Detective each unlock Pro and Expert when 
 
 The AI challenges collection adds 18 games with three levels each. Earn one star per level and replay unlocked stages. Stars sync when signed in. No remote AI service is used. The drawing game compares normalized strokes with templates. Prompt and retrieval exercises use curated answers. Robot Learning Arena uses tabular Q-learning. The driving game replays lane choices from demonstrations in a simplified simulation.
 
-## Google and SMS sign-in
+## No-billing sign-in
 
-Create a Firebase Web app and enable Google in Authentication. Authorize friendly-ai.pinkwombat32.chatgpt.site in Firebase Authentication settings. Set FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID and FIREBASE_APP_ID on the Worker from the public web app configuration, then redeploy. With no configuration the app keeps passkey sign-in. Each Firebase UID has a distinct profile. Existing passkey profiles remain separate.
+Passkeys work without Firebase. Google sign-in is optional. Keep Firebase on Spark, enable Google only, authorize friendly-ai.pinkwombat32.chatgpt.site, and configure FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID and FIREBASE_APP_ID on the Worker. Never enable phone authentication or attach billing for this setup.
 
-Real SMS requires explicit billing approval. Before enabling it, configure the Firebase phone provider, spending alerts and allowed SMS regions. Use fictional Firebase test numbers first. Set FIREBASE_SMS_ENABLED to true only after approval and redeploy. This flag controls the app UI and token exchange. Disable SMS at the provider to prevent charges outside the app. No service account private key is used.
+For optional email codes, copy GmailSender.gs into a private Google Apps Script project on a dedicated free Gmail account. Run initializeSender once and authorize email delivery. Deploy as a web app executing as the owner, with access set to Anyone. Store its /exec URL as MAIL_SCRIPT_URL. Copy MAIL_SECRET from Script Properties directly into the Worker's private secret store. Keep it out of Git and chat. Keep that secret stable, as it also identifies email profiles. A change requires migrating profiles. Redeploy after configuration. The recipient sees the sender address.
+
+The Worker caps delivery at 80 requests per rolling day, 16 per network address, six per Gmail address and one per minute per address. MailApp also checks the available Google quota. Codes expire after five minutes, allow five attempts and can be used once in the requesting browser. Google, Gmail code and passkey credentials create separate profiles. Use the same method to retain progress.

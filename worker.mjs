@@ -1,3 +1,4 @@
+import {mailReady,beginEmail,verifyEmail} from './email.mjs'
 import {providers,verifyIdentity} from './firebase-auth.mjs'
 import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistrationResponse,verifyAuthenticationResponse} from '@simplewebauthn/server'
 const assets=STATIC_FILES
@@ -34,18 +35,33 @@ async function account(req,db,url,env){
   await db.batch([...writes,stmt('DELETE FROM sessions WHERE token=?',token('session')),stmt('INSERT INTO sessions VALUES(?,?,?)',key,id,now+age*1000)])
   return reply({id},cookie('session',key,age))
  }
- if(op==='providers')return reply(providers(env))
- if(op==='firebase'){
-  const settings=providers(env)
-  if(!settings)fail('Google and mobile sign-in are not configured.',503)
-  if(typeof body.idToken!=='string'||body.idToken.length>12000)fail('Invalid sign-in.')
-  const identity=await verifyIdentity(body.idToken,settings).catch(()=>null)
-  if(!identity)fail('Unable to verify this sign-in. Please try again.',403)
+ async function externalSession(identity){
   const existing=await stmt('SELECT id FROM learners WHERE credential=?',identity.key).first()
   if(existing)return startSession(existing.id,[])
   const id=crypto.randomUUID()
   const name=identity.name||'Learner'
   return startSession(id,[stmt('INSERT INTO learners VALUES(?,?,?,?,?)',id,name,identity.key,identity.method,0)])
+ }
+ if(op==='providers'){
+  const google=providers(env)
+  return reply(google||mailReady(env)?{...google,email:!!mailReady(env)}:null)
+ }
+ if(op==='email-send'||op==='email-verify'){
+  if(!mailReady(env))fail('Email is unavailable. Use a passkey.',503)
+  const context={env,stmt,now,req,body,fail,token}
+  if(op==='email-send'){
+   const id=await beginEmail(context)
+   return reply({sent:true},cookie('mail',id,300))
+  }
+  return externalSession(await verifyEmail(context))
+ }
+ if(op==='firebase'){
+  const settings=providers(env)
+  if(!settings)fail('Google sign-in is not configured.',503)
+  if(typeof body.idToken!=='string'||body.idToken.length>12000)fail('Invalid sign-in.')
+  const identity=await verifyIdentity(body.idToken,settings).catch(()=>null)
+  if(!identity)fail('Unable to verify this sign-in. Please try again.',403)
+  return externalSession(identity)
  }
  if(op==='begin'){
   const mode=body.mode
@@ -81,7 +97,7 @@ async function account(req,db,url,env){
   await stmt('DELETE FROM sessions WHERE token=?',session).run()
   return reply({},cookie('session','',0))
  }
- const user=session?await stmt("SELECT id,name,CASE WHEN credential LIKE 'firebase:%' THEN publickey ELSE 'passkey' END AS method FROM learners JOIN sessions ON learner=id WHERE token=? AND expires>?",session,now).first():null
+ const user=session?await stmt("SELECT id,name,CASE WHEN credential LIKE 'firebase:%' OR credential LIKE 'gmail:%' THEN publickey ELSE 'passkey' END AS method FROM learners JOIN sessions ON learner=id WHERE token=? AND expires>?",session,now).first():null
  if(op==='library'&&!user)fail('Sign in to continue.',401)
  if(op==='library'||op==='me'){
   if(!user)return reply(null)

@@ -1,86 +1,73 @@
-import {useEffect,useRef,useState} from 'react'
-import {Smartphone,ArrowLeft} from 'lucide-react'
+import {useEffect,useState} from 'react'
+import {Mail,ArrowLeft} from 'lucide-react'
 import {api} from './account.mts'
-import type {Auth,ConfirmationResult,RecaptchaVerifier,UserCredential} from '@firebase/auth'
+import type {Auth} from '@firebase/auth'
 
-type Settings={config:{apiKey:string,projectId:string,authDomain:string,appId:string},sms:boolean}
+type Settings={config?:{apiKey:string,projectId:string,authDomain:string,appId:string},email:boolean}
 type Props={settings:Settings,blocked:boolean,complete:()=>Promise<void>,working:(busy:boolean)=>void}
 export default function Providers({settings,blocked,complete,working}:Props){
- const [mobile,toggle]=useState(false),[number,phone]=useState('+91 '),[otp,code]=useState(''),[consent,allow]=useState(false)
- const [error,warn]=useState(''),[confirmation,sent]=useState<ConfirmationResult|null>(null)
- const [remaining,tick]=useState(0)
- const container=useRef<HTMLDivElement>(null),captcha=useRef<RecaptchaVerifier|null>(null)
+ const [step,setStep]=useState('choose'),[address,setAddress]=useState(''),[otp,setCode]=useState('')
+ const [error,warn]=useState(''),[remaining,tick]=useState(0)
  const [client,setClient]=useState<{auth:Auth,sdk:typeof import('@firebase/auth')}|null>(null)
  useEffect(()=>{
+  if(!settings.config)return
   let cancelled=false
   Promise.all([import('@firebase/app'),import('@firebase/auth')]).then(([firebase,sdk])=>{
-   const app=firebase.getApps()[0]||firebase.initializeApp(settings.config)
+   const app=firebase.getApps()[0]||firebase.initializeApp(settings.config!)
    const auth=sdk.initializeAuth(app,{persistence:sdk.inMemoryPersistence,popupRedirectResolver:sdk.browserPopupRedirectResolver})
    if(!cancelled)setClient({sdk,auth})
-  }).catch(()=>warn('Unable to load Google sign-in. Please reload.'))
-  return()=>{cancelled=true;captcha.current?.clear()}
- },[])
+  }).catch(()=>warn('Google sign-in could not load. Please reload.'))
+  return()=>{cancelled=true}
+ },[settings])
  useEffect(()=>{
   if(!remaining)return
-  const t=setTimeout(()=>tick(remaining-1),1000)
-  return()=>clearTimeout(t)
+  const timer=setTimeout(()=>tick(remaining-1),1000)
+  return()=>clearTimeout(timer)
  },[remaining])
- async function finish(result:UserCredential){
-  try{
-   await api('firebase',{idToken:await result.user.getIdToken()})
-   await complete()
-  }finally{await client!.sdk.signOut(client!.auth)}
- }
  async function run(task:()=>Promise<void>){
-  if(!client||blocked)return
+  if(blocked)return
   working(true);warn('')
   try{await task()}catch(e){
    const key=(e as {code?:string}).code
-   const messages:Record<string,string>={
-    'auth/popup-closed-by-user':'The Google window was closed. Try again when ready.',
-    'auth/popup-blocked':'Allow popups or open Friendly AI in your browser.',
-    'auth/invalid-verification-code':'Incorrect code. Check the six digits and retry.',
-    'auth/code-expired':'Code expired. Request another code.',
-    'auth/invalid-phone-number':'Enter a valid mobile number including the country code.',
-    'auth/too-many-requests':'Too many requests. Please wait before trying again.',
-    'auth/unauthorized-domain':'This site is not authorized in Firebase.',
-    'auth/operation-not-allowed':'This sign-in method is not enabled in Firebase.'
-   }
-   warn(key?messages[key]||'Sign-in failed. Try again in your browser.':e instanceof Error?e.message:'Sign-in failed.')
+   warn(key?'Google sign-in was interrupted. Allow popups and try again.':e instanceof Error?e.message:'Please try again.')
   }finally{working(false)}
  }
- function send(){
-  const value=number.replace(/[ ()-]/g,'')
-  if(!consent||remaining||!settings.sms)return
-  if(!/^\+[1-9]\d{7,14}$/.test(value)){warn('Include your country code, such as +91.');return}
-  void run(async()=>{
-   const {auth,sdk}=client!
-   const verifier=new sdk.RecaptchaVerifier(auth,container.current!,{size:'invisible'})
-   captcha.current=verifier
-   try{
-    const result=await sdk.signInWithPhoneNumber(auth,value,verifier)
-    sent(result);code('');tick(60)
-   }finally{verifier.clear();captcha.current=null}
-  })
- }
- return <div className="providers">
- {!mobile?<><button className="otherAuth" disabled={blocked||!client} onClick={()=>run(async()=>{
-  const {sdk,auth}=client!
+ async function google(){
+  if(!client)return
+  const {sdk,auth}=client
   const provider=new sdk.GoogleAuthProvider()
   provider.setCustomParameters({prompt:'select_account'})
-  await finish(await sdk.signInWithPopup(auth,provider))
- })}>Continue with Google</button>
- {settings.sms&&<button className="otherAuth" disabled={blocked||!client} onClick={()=>{warn('');toggle(true)}}><Smartphone/>Continue with mobile number</button>}</>:
- <form onSubmit={e=>{e.preventDefault();if(confirmation)void run(async()=>finish(await confirmation.confirm(otp)));else send()}}>
- {confirmation?<><label>SMS code sent to {number}<input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required value={otp} onChange={e=>code(e.target.value.replace(/\D/g,''))}/></label>
+  const result=await sdk.signInWithPopup(auth,provider)
+  try{
+   await api('firebase',{idToken:await result.user.getIdToken()})
+   await complete()
+  }finally{await sdk.signOut(auth)}
+ }
+ async function send(){
+  if(remaining)return
+  await api('email-send',{email:address.trim()})
+  setCode('');setStep('code');tick(60)
+ }
+ async function verify(){
+  await api('email-verify',{code:otp})
+  await complete()
+ }
+ return <div className="providers">
+ {step==='choose'?<>
+ {settings.config&&<button className="otherAuth" disabled={blocked||!client} onClick={()=>run(google)}>Continue with Google</button>}
+ {settings.email&&<button className="otherAuth" disabled={blocked} onClick={()=>{warn('');setStep('email')}}><Mail/>Get a Gmail code</button>}
+ </>:<form onSubmit={e=>{e.preventDefault();void run(step==='email'?send:verify)}}>
+ {step==='email'?<>
+ <label>Gmail address<input type="email" placeholder="you@gmail.com" autoComplete="email" required maxLength={72} value={address} onChange={e=>setAddress(e.target.value)}/></label>
+ <button className="primary" disabled={blocked||remaining>0}>{remaining?'Send again in '+remaining+'s':'Send code'}</button>
+ </>:<>
+ <p>Check {address} for a six-digit code. It expires in five minutes.</p>
+ <label>Verification code<input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required value={otp} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/></label>
  <button className="primary" disabled={blocked||otp.length!==6}>Verify code</button>
- <button type="button" disabled={blocked||remaining>0} onClick={send}>{remaining?'Resend in '+remaining+'s':'Resend code'}</button></>:<>
- <label>Mobile number<input type="tel" autoComplete="tel" required value={number} onChange={e=>phone(e.target.value)}/></label>
- <label className="importOld"><input type="checkbox" checked={consent} onChange={e=>allow(e.target.checked)}/>I agree to receive a verification SMS and to Google storing my number for spam and abuse prevention. Carrier rates may apply.</label>
- <button className="primary" disabled={!consent||blocked||remaining>0}>{remaining?'Send again in '+remaining+'s':'Send verification code'}</button></>}
- <button type="button" disabled={blocked} onClick={()=>{if(confirmation)sent(null);else toggle(false);warn('');code('')}}><ArrowLeft/> Back</button>
+ <button type="button" disabled={blocked||remaining>0} onClick={()=>run(send)}>{remaining?'Resend in '+remaining+'s':'Resend code'}</button>
+ </>}
+ <button type="button" disabled={blocked} onClick={()=>{setStep(step==='code'?'email':'choose');warn('');setCode('')}}><ArrowLeft/> Back</button>
  </form>}
- <div ref={container}></div>
  {error&&<p role="alert">{error}</p>}
  <div className="authDivider">or use a passkey</div>
  </div>

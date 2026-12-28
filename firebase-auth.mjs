@@ -3,7 +3,7 @@ import {importX509,jwtVerify} from 'jose'
 export function providers(env){
  const {FIREBASE_API_KEY:apiKey,FIREBASE_AUTH_DOMAIN:authDomain,FIREBASE_PROJECT_ID:projectId,FIREBASE_APP_ID:appId}=env
  if(!apiKey||!authDomain||!projectId||!appId)return null
- return {config:{apiKey,authDomain,projectId,appId},sms:env.FIREBASE_SMS_ENABLED==='true'}
+ return {config:{apiKey,authDomain,projectId,appId}}
 }
 
 let cache
@@ -33,9 +33,7 @@ export function identityFromVerifiedClaims(payload,settings){
  const provider=payload.firebase?.sign_in_provider
  if(provider==='google.com'){
   if(!payload.email_verified||typeof payload.email!=='string'||!payload.email)throw Error('Unverified email')
- }else if(provider==='phone'){
-  if(!settings.sms||!/^\+[1-9]\d{7,14}$/.test(payload.phone_number))throw Error('Phone sign-in unavailable')
  }else throw Error('Unsupported identity')
- return {key:'firebase:'+settings.config.projectId+':'+payload.sub,method:provider==='phone'?'mobile number':'Google',
+ return {key:'firebase:'+settings.config.projectId+':'+payload.sub,method:'Google',
   name:typeof payload.name==='string'?payload.name.replace(/[\x00-\x1f]/g,'').trim().slice(0,40):''}
 }
