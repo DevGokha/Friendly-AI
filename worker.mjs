@@ -1,3 +1,4 @@
+import {providers,verifyIdentity} from './firebase-auth.mjs'
 import {generateRegistrationOptions,generateAuthenticationOptions,verifyRegistrationResponse,verifyAuthenticationResponse} from '@simplewebauthn/server'
 const assets=STATIC_FILES
 const cookie=(key,val,age)=>'__Host-'+key+'='+val+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age
@@ -18,7 +19,7 @@ const validScore=(key,v)=>{
   return /^lab-(draw|neural|duel|prompt|tokens|cluster|hunt|drive|factory|evolve|mood|rag|gradient|mission|clean|author|city|reward)$/.test(key)&&score(x)
  }catch{return false}
 }
-async function account(req,db,url){
+async function account(req,db,url,env){
  const now=Date.now(), rpID=url.hostname, op=url.pathname.slice(5)
  const stmt=(q,...args)=>db.prepare(q).bind(...args)
  const token=k=>(req.headers.get('Cookie')||'').split(/; */).find(v=>v.startsWith('__Host-'+k+'='))?.split('=')[1]||''
@@ -28,6 +29,24 @@ async function account(req,db,url){
  const raw=await req.text()
  if(raw.length>32000)fail('Request too large.')
  const body=JSON.parse(raw)
+ async function startSession(id,writes){
+  const key=crypto.randomUUID(),age=30*86400
+  await db.batch([...writes,stmt('DELETE FROM sessions WHERE token=?',token('session')),stmt('INSERT INTO sessions VALUES(?,?,?)',key,id,now+age*1000)])
+  return reply({id},cookie('session',key,age))
+ }
+ if(op==='providers')return reply(providers(env))
+ if(op==='firebase'){
+  const settings=providers(env)
+  if(!settings)fail('Google and mobile sign-in are not configured.',503)
+  if(typeof body.idToken!=='string'||body.idToken.length>12000)fail('Invalid sign-in.')
+  const identity=await verifyIdentity(body.idToken,settings).catch(()=>null)
+  if(!identity)fail('Unable to verify this sign-in. Please try again.',403)
+  const existing=await stmt('SELECT id FROM learners WHERE credential=?',identity.key).first()
+  if(existing)return startSession(existing.id,[])
+  const id=crypto.randomUUID()
+  const name=identity.name||'Learner'
+  return startSession(id,[stmt('INSERT INTO learners VALUES(?,?,?,?,?)',id,name,identity.key,identity.method,0)])
+ }
  if(op==='begin'){
   const mode=body.mode
   if(!['signup','login'].includes(mode))fail('Choose sign in or sign up.')
@@ -55,16 +74,14 @@ async function account(req,db,url){
    id=row.id
    write=stmt('UPDATE learners SET counter=? WHERE id=?',result.authenticationInfo.newCounter,id)
   }
-  const key=crypto.randomUUID(),age=30*86400
-  await db.batch([write,stmt('DELETE FROM sessions WHERE token=?',token('session')),stmt('INSERT INTO sessions VALUES(?,?,?)',key,id,now+age*1000)])
-  return reply({id},cookie('session',key,age))
+  return startSession(id,[write])
  }
  const session=token('session')
  if(op==='logout'){
   await stmt('DELETE FROM sessions WHERE token=?',session).run()
   return reply({},cookie('session','',0))
  }
- const user=session?await stmt('SELECT id,name FROM learners JOIN sessions ON learner=id WHERE token=? AND expires>?',session,now).first():null
+ const user=session?await stmt("SELECT id,name,CASE WHEN credential LIKE 'firebase:%' THEN publickey ELSE 'passkey' END AS method FROM learners JOIN sessions ON learner=id WHERE token=? AND expires>?",session,now).first():null
  if(op==='library'&&!user)fail('Sign in to continue.',401)
  if(op==='library'||op==='me'){
   if(!user)return reply(null)
@@ -83,7 +100,7 @@ async function account(req,db,url){
 export default {async fetch(req,env){
  const url=new URL(req.url)
  if(url.pathname.startsWith('/api/')){
-  try{return await account(req,env.DB,url)}catch(e){if(e instanceof Response)return e;return Response.json({error:'Unable to complete this request. Please try again.'},{status:500,headers:{'Cache-Control':'no-store'}})}
+  try{return await account(req,env.DB,url,env)}catch(e){if(e instanceof Response)return e;return Response.json({error:'Unable to complete this request. Please try again.'},{status:500,headers:{'Cache-Control':'no-store'}})}
  }
  if(url.pathname.startsWith('/_astro/App.')&&url.pathname.endsWith('.js')){
   const token=(req.headers.get('Cookie')||'').split(/; */).find(v=>v.startsWith('__Host-session='))?.split('=')[1]

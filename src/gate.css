@@ -17,3 +17,11 @@
 .entry button:disabled{opacity:.6;cursor:default}
 .entry .passHelp{font-size:13px;margin:16px 0 0}
 .entry [role=alert]{color:#ad2045;margin:16px 0 0}
+
+.entry .otherAuth,.entry .providers button:not(.primary){display:flex;align-items:center;justify-content:center;width:100%;gap:9px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-top:10px;font-weight:600}
+.entry .providers button:not(.primary):hover{background:#f6f4ff}
+.providers input[type=tel]{display:block;width:100%;border-radius:12px;border:1px solid var(--line);padding:12px;font-size:17px;margin-top:8px}
+.entry .providers .importOld{font-size:13px;align-items:start;line-height:1.5}
+.providers input[type=checkbox]{margin-top:4px;flex:none}
+.authDivider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:18px 0}
+.authDivider:before,.authDivider:after{content:'';height:1px;background:var(--line);flex:1}

@@ -53,7 +53,7 @@ export function Profile({page,refresh,done,saved,count}:{done:number,saved:numbe
   }
  }
  return <section className="accountPage">
- <div className="profileTop"><Avatar/><h1>{learner.name}</h1><p>Signed in with a passkey</p></div>
+ <div className="profileTop"><Avatar/><h1>{learner.name}</h1><p>Signed in with {learner.method==='passkey'?'a passkey':learner.method}</p></div>
  <div className="stats">{[['progress',done+'/'+count,'Completed'],['saved',saved,'Saved'],['games',stars+'/54','Challenge stars']].map(([key,value,label])=><a key={key} href={'#'+key}><b>{value}</b>{label}</a>)}</div>
  <p className="cloud"><Cloud/> Your tutorials, bookmarks and game scores sync to this account.</p>
  {!editing&&<div className="accountActions"><button onClick={()=>edit(true)}>Edit profile</button><button disabled={busy} onClick={()=>action(()=>signOut(refresh))}><LogOut/>Sign out</button></div>}

@@ -17,3 +17,9 @@ Open #games for the arcade or #game-sprint for the ten-stage Signal Sprint campa
 Robot Route, Guess the Class and Fact Detective each unlock Pro and Expert when the preceding difficulty has a best score of at least three out of five. The tests check maze paths, checkpoint order, Sprint wave timing and star thresholds.
 
 The AI challenges collection adds 18 games with three levels each. Earn one star per level and replay unlocked stages. Stars sync when signed in. No remote AI service is used. The drawing game compares normalized strokes with templates. Prompt and retrieval exercises use curated answers. Robot Learning Arena uses tabular Q-learning. The driving game replays lane choices from demonstrations in a simplified simulation.
+
+## Google and SMS sign-in
+
+Create a Firebase Web app and enable Google in Authentication. Authorize friendly-ai.pinkwombat32.chatgpt.site in Firebase Authentication settings. Set FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID and FIREBASE_APP_ID on the Worker from the public web app configuration, then redeploy. With no configuration the app keeps passkey sign-in. Each Firebase UID has a distinct profile. Existing passkey profiles remain separate.
+
+Real SMS requires explicit billing approval. Before enabling it, configure the Firebase phone provider, spending alerts and allowed SMS regions. Use fictional Firebase test numbers first. Set FIREBASE_SMS_ENABLED to true only after approval and redeploy. This flag controls the app UI and token exchange. Disable SMS at the provider to prevent charges outside the app. No service account private key is used.

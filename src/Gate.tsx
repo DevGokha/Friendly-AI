@@ -1,3 +1,4 @@
+import Providers from './Providers'
 import {useEffect,useState,useRef} from 'react'
 import {Fingerprint,ArrowRight} from 'lucide-react'
 import {activate,api,learner} from './account.mts'
@@ -9,6 +10,7 @@ export default function Gate(){
  const [library,show]=useState<Library|null>(null),[signup,choose]=useState(false)
  const [name,setName]=useState(''),[error,warn]=useState(''),[busy,wait]=useState(true)
  const [canImport,offer]=useState(false),[copy,select]=useState(false)
+ const [settings,configure]=useState<React.ComponentProps<typeof Providers>['settings']|null>(null)
  const generation=useRef(0)
  function lock(){
   generation.current++
@@ -36,6 +38,7 @@ export default function Gate(){
   }finally{if(n===generation.current)wait(false)}
  }
  useEffect(()=>{
+  void api('providers').then(configure).catch(()=>configure(null))
   function route(){
    if(learner)return
    choose(location.hash==='#signup');warn('')
@@ -105,11 +108,15 @@ export default function Gate(){
   <div className="wordmark"><img src="/icon.svg" alt="" width="40" height="40"/>Friendly <span>AI</span></div>
   <div className="switcher"><a href="#login" aria-current={!signup?'page':undefined}>Sign in</a><a href="#signup" aria-current={signup?'page':undefined}>Sign up</a></div>
   <h1>{signup?'Create your account':'Welcome back'}</h1>
-  <p>{signup?'Choose a display name and create a passkey on your device.':'Use your Friendly AI passkey to continue.'}</p>
+  {settings?<><p>Choose a sign-in method. Your first sign-in creates your profile.</p>
+  <Providers key={signup?'signup':'login'} settings={settings} blocked={busy} working={wait} complete={async()=>{
+   await refresh()
+   try{localStorage.setItem('account-event',String(Date.now()))}catch{}
+  }}/></>:<p>{signup?'Choose a display name and create a passkey on your device.':'Use your Friendly AI passkey to continue.'}</p>}
   <form onSubmit={e=>{e.preventDefault();void submit()}}>
    {signup&&<label>Display name<input type="text" required maxLength={40} placeholder="Your name" autoComplete="nickname" value={name} onChange={e=>setName(e.target.value)}/></label>}
    {signup&&canImport&&<label className="importOld"><input type="checkbox" checked={copy} onChange={e=>select(e.target.checked)}/>Import earlier activity from this device</label>}
-   <button disabled={busy||(signup&&!name.trim())} className="primary"><Fingerprint/>{busy?'Please wait…':signup?'Sign up with a passkey':'Sign in with a passkey'}<ArrowRight/></button>
+   <button disabled={busy||(signup&&!name.trim())} className="primary"><Fingerprint/>{busy?'Please waitâ€¦':signup?'Sign up with a passkey':'Sign in with a passkey'}<ArrowRight/></button>
   </form>
   {error&&<p role="alert">{error}</p>}
   <p className="passHelp">{signup?'Keep your passkey for future sign-ins.':'Confirm with your fingerprint, face or device PIN.'}</p>

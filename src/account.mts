@@ -1,4 +1,4 @@
-export type Learner={id:string,name:string,values:Record<string,string>}
+export type Learner={id:string,name:string,method:string,values:Record<string,string>}
 export let learner:Learner|null=null
 export async function api(op:string,body:object={}){
  const r=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store',keepalive:true,signal:AbortSignal.timeout(12000)})
