@@ -1,0 +1,11 @@
+.expo/
+.env*
+android/
+ios/
+*.jks
+*.keystore
+GoogleService-Info.plist
+google-services.json
+*.apk
+*.aab
+*.ipa

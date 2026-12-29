@@ -1,0 +1,1152 @@
+[
+  {
+    "id": 0,
+    "category": "AI fundamentals",
+    "title": "What is AI?",
+    "summary": "See how a mail app spots spam in a crowded inbox.",
+    "flow": [
+      "Email",
+      "Model",
+      "Spam score"
+    ],
+    "task": "Raise the cutoff to 0.90. Where does the message go now? What could go wrong?",
+    "solution": "It stays in the inbox because 0.82 is below 0.90. Fewer real messages may get hidden, but more spam may slip through.",
+    "question": "Which example shows learning from data?",
+    "options": [
+      "Block a fixed list of senders",
+      "Adjust predictions using labeled messages",
+      "Sort emails by date"
+    ],
+    "correct": 1,
+    "why": "The labels provide examples the model can use to change its predictions.",
+    "order": 0,
+    "body": "Imagine opening your inbox to find a fake prize offer already in the spam folder. Artificial intelligence (AI) is the broad field of building systems that perform tasks such as recognizing patterns, making predictions and generating language.\n\nA simple rule might block every message containing ‘free’. That would also hide ‘Are you free for lunch?’ A machine learning system can learn from examples where people marked messages as spam or legitimate. It can weigh several clues together, including the sender and surrounding words.\n\nSuppose the model gives a message a spam score of 0.82. The app moves messages scoring at least 0.80 to spam. The score is a prediction. The cutoff is a choice the app designer makes."
+  },
+  {
+    "id": 9,
+    "title": "Rules or learned patterns?",
+    "summary": "Choose how to automate a library desk.",
+    "flow": [
+      "Book record",
+      "Check date",
+      "Reminder"
+    ],
+    "task": "A third tool must reject requests for more than five books. Which approach fits?",
+    "solution": "Use a rule that rejects counts above five. Test the boundary with five and six books.",
+    "question": "Which task benefits most from examples?",
+    "options": [
+      "Counting returned books",
+      "Suggesting a novel",
+      "Checking a fixed deadline"
+    ],
+    "correct": 1,
+    "why": "Taste varies between readers, so past preferences can help predict it.",
+    "category": "AI fundamentals",
+    "order": 1,
+    "body": "A librarian wants two tools. One must flag books past a fixed due date. The other should predict which books a reader might enjoy.\n\nThe first tool can compare two dates. For the second, a model might learn from past borrowing patterns. You would evaluate recommendations by checking whether readers find the suggestions useful. The fixed rule is easier to audit and needs no training examples."
+  },
+  {
+    "id": 10,
+    "title": "Features, labels and predictions",
+    "summary": "Build a tiny delivery dataset.",
+    "flow": [
+      "Distance",
+      "Model",
+      "Minutes"
+    ],
+    "task": "A new order travels 4 km and arrives after 28 minutes. Which value could the app know at checkout?",
+    "solution": "The 4 km distance can be estimated from the address. Save 28 minutes as the observed label for later evaluation.",
+    "question": "What should the café predict?",
+    "options": [
+      "Receipt number",
+      "The known delivery address",
+      "Minutes until arrival"
+    ],
+    "correct": 2,
+    "why": "Delivery time is the unknown quantity that customers need.",
+    "category": "AI fundamentals",
+    "order": 2,
+    "body": "A feature is information available when a prediction is made. A label is the outcome you want the model to learn. For a café estimating delivery time, distance and queue length are possible features.\n\nSuppose a receipt says 3 km, two orders ahead, 22 minutes to arrive. In training, 22 is the label. When a new order comes in, its actual delivery time is still unknown. The model can only estimate it."
+  },
+  {
+    "id": 8,
+    "category": "AI fundamentals",
+    "title": "Fair tests for AI",
+    "summary": "Spot a hidden problem in a voice assistant’s results.",
+    "flow": [
+      "Recordings",
+      "Test",
+      "Compare"
+    ],
+    "task": "Imagine 50 quiet and 50 noisy commands with the same success rates. Estimate the overall score.",
+    "solution": "50 correct in quiet settings plus 25 in noise gives 75 out of 100. The model stayed the same. The test mix changed.",
+    "question": "Which result matters most for a noisy workshop?",
+    "options": [
+      "Total number of recordings",
+      "Quiet-room accuracy",
+      "Accuracy on representative workshop audio"
+    ],
+    "correct": 2,
+    "why": "The test should reflect the conditions where people will use the assistant.",
+    "order": 3,
+    "body": "A voice assistant transcribes 90 of 100 commands correctly. Is it ready for a busy workshop? The total alone leaves out where those recordings came from.\n\nSuppose it got all 80 quiet-room commands right and only 10 of 20 noisy commands right. The overall score looks strong because quiet rooms dominate the test. In the workshop it only got half right.\n\nBuild a test set that reflects everyday conditions. Include different speakers, distances and background sounds with permission. Report results for each setting. Keep a separate set for the final evaluation after improvements."
+  },
+  {
+    "id": 1,
+    "category": "Machine Learning",
+    "title": "How machines learn",
+    "summary": "Train a tiny fruit classifier with pencil and paper.",
+    "flow": [
+      "Examples",
+      "Training",
+      "Prediction"
+    ],
+    "task": "Test the color rule on a red apple, a yellow apple, a yellow lemon and a green apple. Count green as unknown.",
+    "solution": "Two correct out of four. Try adding shape as another feature and collecting apples in more colors. Keep fresh examples for a new test.",
+    "question": "Why keep some fruit out of training?",
+    "options": [
+      "To test on unseen examples",
+      "To guarantee perfect accuracy",
+      "To remove unusual colors"
+    ],
+    "correct": 0,
+    "why": "Fresh examples reveal how well the rule works beyond the training set.",
+    "order": 4,
+    "body": "A fruit sorter needs to distinguish apples from lemons. Each fruit has a feature, its color, and a label, the fruit name. Training means using known examples to choose a rule that makes fewer mistakes.\n\nTake two red apples and two yellow lemons. A rule that calls every fruit an apple gets two right. A rule that calls red fruit apples and yellow fruit lemons gets all four right. A simple learning algorithm could pick the second rule by comparing these results.\n\nNow test on fruit you kept aside. A yellow apple fools the second rule. Perfect training performance can hide a weak shortcut. A fair test includes the variety the sorter will actually see."
+  },
+  {
+    "id": 11,
+    "title": "Classification or regression?",
+    "summary": "Choose a prediction task for a cycle shop.",
+    "flow": [
+      "Rental log",
+      "Question",
+      "Output"
+    ],
+    "task": "Staffing increases above 50 rentals. Convert forecasts of 47, 50 and 63 to labels.",
+    "solution": "Quiet, quiet, busy. Exactly 50 does not exceed the rule.",
+    "question": "Which target is a regression target?",
+    "options": [
+      "Ride duration in minutes",
+      "Bike type",
+      "Returned or overdue"
+    ],
+    "correct": 0,
+    "why": "The size of a numerical error matters when estimating duration.",
+    "category": "Machine Learning",
+    "order": 5,
+    "body": "Classification chooses among categories. Regression estimates a number. The same rental records can support both tasks depending on what the owner needs to decide.\n\nTo estimate tomorrow’s rental count, predict a number such as 47. To decide whether to call in extra staff, predict busy or quiet. You could also apply a staffing threshold to the predicted count. That preserves more information when staffing rules change."
+  },
+  {
+    "id": 12,
+    "title": "Fit a line to travel times",
+    "summary": "Estimate a journey with slope and intercept.",
+    "flow": [
+      "Distance",
+      "Line",
+      "Time"
+    ],
+    "task": "Predict a 7 km trip. The real trip took 29 minutes. How far off were you?",
+    "solution": "The prediction is 25 minutes, an underestimate of 4. Two observations cannot capture traffic variation.",
+    "question": "What does the slope represent?",
+    "options": [
+      "Total trip time",
+      "Extra minutes per kilometre",
+      "Distance at the starting stop"
+    ],
+    "correct": 1,
+    "why": "A slope describes the change in the prediction for one extra unit of input.",
+    "category": "Machine Learning",
+    "order": 6,
+    "body": "A bus route has a fixed wait and a travel time that grows with distance. A simple linear model predicts minutes as a starting value plus minutes per kilometre times distance.\n\nA 2 km trip took 10 minutes and a 5 km trip took 19. The change is 9 minutes across 3 km, so the slope is 3. Subtract 2 times 3 from 10 to find a starting value of 4. The fitted rule is 4 plus 3 times distance."
+  },
+  {
+    "id": 13,
+    "title": "Follow a decision tree",
+    "summary": "Route a support ticket through two questions.",
+    "flow": [
+      "Ticket",
+      "Branch",
+      "Queue"
+    ],
+    "task": "Someone cannot sign in and also reports a failed payment. Trace the path.",
+    "solution": "The first question sends them to account support. The tree never reaches billing. A second label might be useful for mixed requests.",
+    "question": "Where does a tree produce its final prediction?",
+    "options": [
+      "At every training row",
+      "Before the first test",
+      "At a leaf"
+    ],
+    "correct": 2,
+    "why": "A leaf stores the outcome of a completed path.",
+    "category": "Machine Learning",
+    "order": 7,
+    "body": "A decision tree tests one feature at a time. Each answer leads to another test or to a final prediction called a leaf.\n\nConsider a tree learned from helpdesk tickets. If the customer cannot sign in, choose account support. Otherwise, check whether a payment failed. A failed payment goes to billing. All other cases go to general support. The first matching path determines the result."
+  },
+  {
+    "id": 14,
+    "title": "Group customers without labels",
+    "summary": "Try one round of k-means by hand.",
+    "flow": [
+      "Values",
+      "Nearest centre",
+      "New means"
+    ],
+    "task": "Assign a shopper with 6 visits using the updated centres.",
+    "solution": "The distances are 4 and 3, so assign the shopper to 9. Visit counts alone tell us little about why people shop.",
+    "question": "What changes during the update step?",
+    "options": [
+      "Original visit counts",
+      "Centre positions",
+      "The chosen number of groups"
+    ],
+    "correct": 1,
+    "why": "Each centre moves to the mean of its assigned points.",
+    "category": "Machine Learning",
+    "order": 8,
+    "body": "Clustering groups examples by similarity without a target label. In k-means you choose how many centres to use, then alternate between assigning points and moving those centres.\n\nFour shoppers made 1, 3, 8 and 10 visits. Start with centres at 1 and 10. The first two shoppers are closer to 1. The other two are closer to 10. Their group averages move the centres to 2 and 9."
+  },
+  {
+    "id": 15,
+    "title": "Catch overfitting and data leaks",
+    "summary": "Design a fair test for a ticket classifier.",
+    "flow": [
+      "Past tickets",
+      "Train",
+      "Future test"
+    ],
+    "task": "Design a split for a system that will classify next month’s tickets.",
+    "solution": "Train on older conversations, keep whole threads together and evaluate on later unseen threads. Remove all fields added after routing.",
+    "question": "Which field leaks the outcome?",
+    "options": [
+      "Customer’s first message",
+      "Time of submission",
+      "Final team assignment"
+    ],
+    "correct": 2,
+    "why": "The final team is known only after routing.",
+    "category": "Machine Learning",
+    "order": 9,
+    "body": "A model can memorize training examples and struggle on new ones. This is overfitting. Leakage happens when information unavailable at prediction time sneaks into training or evaluation.\n\nA support model predicts the right team for 99 of 100 training tickets but only 65 of 100 fresh tickets. Investigate the gap. A resolution note naming the team would leak the answer. Copies of the same conversation across both sets can also inflate test scores."
+  },
+  {
+    "id": 16,
+    "title": "Inside a neuron",
+    "summary": "Combine two clues into a single score.",
+    "flow": [
+      "Inputs",
+      "Weighted sum",
+      "Activation"
+    ],
+    "task": "Mark the same task complete. What comes out of ReLU?",
+    "solution": "The score becomes 3 minus 4 minus 1, or −2. ReLU returns zero.",
+    "question": "What does the bias do?",
+    "options": [
+      "Shifts the score before activation",
+      "Counts the training examples",
+      "Removes all negative weights"
+    ],
+    "correct": 0,
+    "why": "The bias adds a constant even when the inputs are zero.",
+    "category": "Deep Learning",
+    "order": 10,
+    "body": "A simple artificial neuron multiplies each input by a weight, adds a bias and applies a function. A weight controls how strongly an input affects the result.\n\nFor a toy reminder system give an approaching deadline a weight of 3 and a completed task a weight of −4. Use 1 for yes and 0 for no. With a bias of −1, a pending task near its deadline scores 3 plus 0 minus 1, or 2. A ReLU activation keeps positive scores and turns negative ones into zero."
+  },
+  {
+    "id": 17,
+    "title": "From pixels to patterns",
+    "summary": "Trace information through hidden layers.",
+    "flow": [
+      "Pixels",
+      "Hidden layers",
+      "Scores"
+    ],
+    "task": "A network receives a 5 by 5 grayscale image and predicts one of ten digits. Count input values and output scores.",
+    "solution": "There are 25 pixel values and ten output scores. The sizes of the hidden layers are design choices.",
+    "question": "What goes into the second layer?",
+    "options": [
+      "Only the final label",
+      "Outputs of the previous layer",
+      "A new training dataset"
+    ],
+    "correct": 1,
+    "why": "Layers compose transformations of the same example.",
+    "category": "Deep Learning",
+    "order": 11,
+    "body": "A neural network connects many neurons. Each layer transforms the values from the previous one. Hidden layers are the stages between the raw input and the final output.\n\nIn an image classifier, early layers may respond to edges. Later layers can combine evidence from curves and corners. A final layer uses those combinations to score possible digits. These patterns emerge during training and are rarely a perfect set of human-readable rules."
+  },
+  {
+    "id": 18,
+    "title": "Measure a prediction error",
+    "summary": "Compare two models using squared loss.",
+    "flow": [
+      "Prediction",
+      "Error",
+      "Loss"
+    ],
+    "task": "Compare predictions of 9 and 15 for the same 12 sales.",
+    "solution": "Both have squared loss 9. This loss treats overestimating and underestimating equally, even if the shop’s costs differ.",
+    "question": "What is the squared loss for an error of −5?",
+    "options": [
+      "25",
+      "−25",
+      "5"
+    ],
+    "correct": 0,
+    "why": "Multiplying −5 by itself gives 25.",
+    "category": "Deep Learning",
+    "order": 12,
+    "body": "A loss function turns mistakes into numbers that a training algorithm can minimize. Squared loss multiplies the prediction error by itself, making larger misses disproportionately expensive.\n\nA shop sells 12 loaves. Forecasts of 10 and 16 miss by −2 and 4. Squaring gives losses of 4 and 16. The second miss is twice as large but contributes four times the loss."
+  },
+  {
+    "id": 19,
+    "title": "How training updates weights",
+    "summary": "Take one gradient descent step.",
+    "flow": [
+      "Loss",
+      "Gradient",
+      "Update"
+    ],
+    "task": "Start at 2 again. Use a gradient of −3 and rate of 0.1.",
+    "solution": "Subtracting −0.3 increases the weight to 2.3. The gradient direction matters.",
+    "question": "What sets the size of the step for a fixed gradient?",
+    "options": [
+      "Image width",
+      "Learning rate",
+      "Class name"
+    ],
+    "correct": 1,
+    "why": "The rate scales the gradient used in the update.",
+    "category": "Deep Learning",
+    "order": 13,
+    "body": "Backpropagation works backward through the network to compute how each weight affects the loss. An optimizer uses these gradients to adjust the weights.\n\nIn basic gradient descent, subtract the learning rate times the gradient from the current weight. With a weight of 2, gradient of 6 and rate of 0.1, the new weight is 1.4. A very large rate can overshoot a useful value."
+  },
+  {
+    "id": 20,
+    "title": "Read an image as numbers",
+    "summary": "Explore a tiny grayscale picture.",
+    "flow": [
+      "Pixels",
+      "Brightness",
+      "Grid"
+    ],
+    "task": "Double the image width and height. How many brightness values will it contain?",
+    "solution": "A 4 by 2 grid becomes 8 by 4, so it grows from 8 to 32 values.",
+    "question": "What defines the edge here?",
+    "options": [
+      "The image filename",
+      "The number of files",
+      "A sharp change in neighbouring values"
+    ],
+    "correct": 2,
+    "why": "The brightness jump marks the boundary.",
+    "category": "Computer Vision",
+    "order": 14,
+    "body": "A grayscale image can be stored as a grid of brightness values. In a common 8-bit format, zero is black and 255 is white. A colour image often stores red, green and blue separately.\n\nImagine two rows. Both read 0, 0, 255, 255. The left half is dark and the right half is bright. The sharp change between columns two and three creates a vertical edge."
+  },
+  {
+    "id": 21,
+    "title": "Slide a filter across pixels",
+    "summary": "Detect a brightness change with a tiny kernel.",
+    "flow": [
+      "Window",
+      "Multiply",
+      "Response"
+    ],
+    "task": "Apply the filter to 90 followed by 20.",
+    "solution": "The result is −70. Its magnitude is the same as the first edge but the direction reverses.",
+    "question": "What does zero mean for this particular filter?",
+    "options": [
+      "The two values match",
+      "Both values are black",
+      "An object was recognized"
+    ],
+    "correct": 0,
+    "why": "Subtracting equal brightness values always gives zero.",
+    "category": "Computer Vision",
+    "order": 15,
+    "body": "A convolutional layer can scan an image using a small grid of weights called a kernel. It uses the same weights at many positions, so a feature can be detected in different places.\n\nTry a one-dimensional version with weights −1 and 1. For neighbouring brightness values 20 and 90, the response is −20 plus 90, or 70. Slide one place to 90 and 90. The response drops to zero."
+  },
+  {
+    "id": 4,
+    "category": "Computer Vision",
+    "title": "AI that sees",
+    "summary": "Find defects with a robot camera inside an air duct.",
+    "flow": [
+      "Camera",
+      "Detector",
+      "Review"
+    ],
+    "task": "A reviewer finds four more blocked frames among the unflagged images. What fraction of all blocked frames did the detector catch?",
+    "solution": "It found 8 of 12, roughly 67%. This is recall. The earlier 8 of 10, or 80%, is precision. Both numbers matter.",
+    "question": "Which test best checks performance in a new building?",
+    "options": [
+      "Reuse training images",
+      "Use footage from a separate site",
+      "Check only the flagged frames"
+    ],
+    "correct": 1,
+    "why": "An independent site tests changes in lighting, camera angle and duct surfaces.",
+    "order": 16,
+    "body": "A robot travels inside a ventilation duct. An operator wants to find blocked vents without reviewing every second of footage. A computer vision model can flag frames for inspection.\n\nA person draws a rectangle around each visible blockage in training images. An object detector learns to predict both the object type and its location. Include clean vents and dark shadows so the model sees difficult negative examples too.\n\nSuppose the robot flags ten frames. A reviewer finds eight real blockages and two shadows. Eight out of ten alerts were correct. To find missed blockages, also review unflagged frames. Test on a different building because nearby frames can look almost identical."
+  },
+  {
+    "id": 22,
+    "title": "Boxes or pixel masks?",
+    "summary": "Choose how to label a damaged surface.",
+    "flow": [
+      "Photo",
+      "Annotation",
+      "Area"
+    ],
+    "task": "A mask covers 30 of 600 visible panel pixels. Estimate the visible fraction damaged.",
+    "solution": "30 divided by 600 is 5%. Perspective and camera scale still matter when converting pixels to physical area.",
+    "question": "Which output follows a curved scratch most closely?",
+    "options": [
+      "A pixel mask",
+      "A single label",
+      "A rectangular box"
+    ],
+    "correct": 0,
+    "why": "A mask can trace an irregular boundary.",
+    "category": "Computer Vision",
+    "order": 17,
+    "body": "A classifier can say whether a defect exists. A detector can draw a rectangle around it. Segmentation assigns a category to individual pixels, which helps when the shape matters.\n\nSuppose a scratch bends through a rectangle of 100 pixels. Only 18 pixels actually belong to the scratch. Counting the whole rectangle would exaggerate the affected area. A mask lets us count only the marked pixels."
+  },
+  {
+    "id": 23,
+    "title": "Split text into tokens",
+    "summary": "Compare two ways to divide a message.",
+    "flow": [
+      "Sentence",
+      "Tokenizer",
+      "Token IDs"
+    ],
+    "task": "Count the units in both versions. Which would take more positions in the model?",
+    "solution": "The first uses three positions and the second uses five. A different tokenizer may also handle spaces separately.",
+    "question": "Why can the same text have two token counts?",
+    "options": [
+      "Each letter is always a token",
+      "Tokenizers use different vocabularies",
+      "Only verbs receive IDs"
+    ],
+    "correct": 1,
+    "why": "The rules and vocabulary determine which pieces stay together.",
+    "category": "Natural Language Processing",
+    "order": 18,
+    "body": "A tokenizer breaks text into units a model can use. A vocabulary maps each familiar unit to an ID. The ID is a lookup key and its size does not measure importance.\n\nTake “Replaying music!” A toy word tokenizer might produce Replaying, music and the exclamation mark. A subword tokenizer might split the first word into Re, play and ing. Real vocabulary choices differ across models and languages."
+  },
+  {
+    "id": 24,
+    "title": "Count words in a review",
+    "summary": "Build your first text feature vector.",
+    "flow": [
+      "Review",
+      "Count",
+      "Vector"
+    ],
+    "task": "Encode “slow but helpful” and compare it with the second review.",
+    "solution": "It also gives [0, 1, 1]. This representation loses word order and may miss a change in emphasis.",
+    "question": "What does the second position count?",
+    "options": [
+      "The second word of the review",
+      "Total words",
+      "Occurrences of helpful"
+    ],
+    "correct": 2,
+    "why": "Positions follow the chosen vocabulary order.",
+    "category": "Natural Language Processing",
+    "order": 19,
+    "body": "A bag of words represents text using counts in a fixed vocabulary. Fixing the order of the vocabulary makes two reviews easy to compare.\n\nUse the vocabulary fast, helpful, slow. The review “fast fast helpful” becomes [2, 1, 0]. “Helpful but slow” becomes [0, 1, 1] after lowercasing and ignoring words outside the vocabulary."
+  },
+  {
+    "id": 25,
+    "title": "Recognize intent and details",
+    "summary": "Turn a booking request into structured data.",
+    "flow": [
+      "Message",
+      "Intent",
+      "Details"
+    ],
+    "task": "Parse “Show buses to Jaipur tomorrow”. What should the assistant ask next?",
+    "solution": "The intent is bus search, destination Jaipur and date tomorrow. Ask for the origin and resolve the date against the user’s local day.",
+    "question": "Which phrase changes the intent?",
+    "options": [
+      "To Jaipur",
+      "Cancel my ticket",
+      "At noon"
+    ],
+    "correct": 1,
+    "why": "Cancel describes an action, while the others supply details.",
+    "category": "Natural Language Processing",
+    "order": 20,
+    "body": "Intent describes what a person wants to do. Entities are specific details such as a city or time. A travel assistant needs both before it can construct a search.\n\nIn “Find trains from Pune to Mumbai on Friday”, the intent is searching trains. Pune is the origin and Mumbai is the destination. Recognizing two city names alone would leave the direction unclear."
+  },
+  {
+    "id": 26,
+    "title": "When sentiment gets tricky",
+    "summary": "Separate product feedback from delivery feedback.",
+    "flow": [
+      "Review",
+      "Aspect",
+      "Opinion"
+    ],
+    "task": "Label the aspects in “Helpful staff, but I waited an hour.”",
+    "solution": "Staff service is positive and waiting time is negative. Say what evidence supports each label instead of inferring the writer’s entire mood.",
+    "question": "What would a single positive label hide?",
+    "options": [
+      "The product category",
+      "The order number",
+      "The complaint about packaging"
+    ],
+    "correct": 2,
+    "why": "A mixed review needs more than one aspect to preserve both opinions.",
+    "category": "Natural Language Processing",
+    "order": 21,
+    "body": "Sentiment analysis estimates the opinion expressed in text. A single overall label can hide disagreements between parts of a review.\n\n“The headphones sound great, but the box arrived crushed.” Sound quality receives positive feedback. Packaging receives negative feedback. An aspect-based system records both and can send them to different teams."
+  },
+  {
+    "id": 27,
+    "title": "Recognizing versus creating",
+    "summary": "Compare a classifier and a generator on one task.",
+    "flow": [
+      "Review",
+      "Task",
+      "Response"
+    ],
+    "task": "Write one label and one draft response for “The delivery arrived late.”",
+    "solution": "Label it delivery delay. A draft could say “I’m sorry about the delay. Could you share the order number?” Avoid claiming the cause is known.",
+    "question": "Which task needs original wording?",
+    "options": [
+      "Drafting a personalized reply",
+      "Choosing a department",
+      "Marking an item as missing"
+    ],
+    "correct": 0,
+    "why": "A draft needs a sequence of words suited to the message.",
+    "category": "Generative AI",
+    "order": 22,
+    "body": "A classifier selects a category. A generative system produces a new sequence such as a reply, image or code snippet. A language model can also be prompted to classify.\n\nA café receives “My order was missing the tea.” A classifier could route it to missing items. A generator could draft “Which order was this for?” A human should verify any claim about a refund or replacement before sending it."
+  },
+  {
+    "id": 2,
+    "category": "Generative AI",
+    "title": "How chatbots write",
+    "summary": "Predict the next word and discover why chatbots slip up.",
+    "flow": [
+      "Prompt",
+      "Next token",
+      "Repeat"
+    ],
+    "task": "Add ‘I just boiled water and opened a box of tea bags’ before the sentence. How might the choices change?",
+    "solution": "Tea becomes more plausible because the earlier words supply context. The percentages above are illustrative, not measurements.",
+    "question": "What does a high next-token probability tell you?",
+    "options": [
+      "A fact was verified",
+      "The answer has a source",
+      "The token fits the context well"
+    ],
+    "correct": 2,
+    "why": "The model estimates which text fits. Factual verification is a separate task.",
+    "order": 23,
+    "body": "Finish ‘Please pour me a cup of …’ You might choose tea, coffee or water. A language model uses the text so far to assign probabilities to possible next tokens. A token can be a word, part of a word or punctuation.\n\nImagine a simplified model with tea at 50%, coffee at 30% and water at 20%. It can pick the most likely option or sample from this distribution. Once it picks tea, the new text includes tea and the model predicts again.\n\nA plausible sentence can still contain an invented detail. Ask for a summary of a meeting with no date and a chatbot might supply one anyway. Check dates, names and numbers against the original."
+  },
+  {
+    "id": 28,
+    "title": "How images emerge from noise",
+    "summary": "Follow a simplified diffusion process.",
+    "flow": [
+      "Noise",
+      "Denoising",
+      "Picture"
+    ],
+    "task": "Keep the prompt and settings fixed but change the random seed. What might change?",
+    "solution": "The initial noise changes, so the mug shape, lighting or layout may vary. The prompt still provides the same guidance.",
+    "question": "What does a seed help control?",
+    "options": [
+      "The random starting conditions",
+      "The copyright status of an image",
+      "The number of words in the prompt"
+    ],
+    "correct": 0,
+    "why": "A seed initializes the random process used to generate a sample.",
+    "category": "Generative AI",
+    "order": 24,
+    "body": "During training, a diffusion model learns from examples with noise added at different strengths. One common training objective is predicting the noise that was added.\n\nDuring generation, a sampler begins with random noise and takes repeated steps guided by a learned model. A prompt such as “a blue mug beside a lemon” guides the composition. Many systems do this in a compressed representation before decoding the image."
+  },
+  {
+    "id": 7,
+    "category": "Generative AI",
+    "title": "Check an AI answer",
+    "summary": "Catch an invented claim in a meeting summary.",
+    "flow": [
+      "Source",
+      "Compare",
+      "Correct"
+    ],
+    "task": "Write one action item using the note. Include an owner and a deadline only if known.",
+    "solution": "Ravi will check room availability. The note gives no deadline. Friday is a potential demo date.",
+    "question": "Which phrase is supported by the note?",
+    "options": [
+      "Friday is confirmed",
+      "Ravi will check availability",
+      "Maya booked a room"
+    ],
+    "correct": 1,
+    "why": "The note assigns Ravi a task. It gives no evidence that anyone completed it.",
+    "order": 25,
+    "body": "Read this fictional meeting note. ‘Maya suggested a Friday demo. Ravi will check room availability. No date was confirmed.’ A generated summary says ‘Ravi booked the room for Friday.’\n\nBreak the sentence into claims. Was the room booked? Was Friday confirmed? The note supports neither claim. The summary changed a future task into a completed action and a suggestion into a decision.\n\nRewrite the summary with the original uncertainty intact. ‘Maya proposed Friday. Ravi will check the room. The date is still open.’ For longer documents, keep the relevant passage beside each claim."
+  },
+  {
+    "id": 3,
+    "category": "Prompt Engineering",
+    "title": "Write a better prompt",
+    "summary": "Turn rough notes into a useful study quiz.",
+    "flow": [
+      "Notes",
+      "Instructions",
+      "Quiz"
+    ],
+    "task": "Rewrite the prompt so a learner can practice one question at a time.",
+    "solution": "Add ‘Ask one question, wait for my answer, then explain it in one sentence before asking the next question.’ Check that the first reply contains only one question.",
+    "question": "Which instruction helps prevent unsupported details?",
+    "options": [
+      "Use only the supplied notes and flag gaps",
+      "Sound more confident",
+      "Write a longer answer"
+    ],
+    "correct": 0,
+    "why": "A source boundary makes checking easier. You still need to compare the answer with the notes.",
+    "order": 26,
+    "body": "Start with ‘Help me study’. The assistant has to guess your topic, difficulty and preferred format. Give it source material and a task you can check.\n\nTry this prompt in any chatbot. ‘Use only these notes. Evaporation changes liquid water into vapor. Condensation changes vapor into liquid. Write two questions for a beginner. Put the answers at the end. If a fact is missing, say so.’\n\nCompare the output with the notes. A good question might ask which process forms droplets on a cold glass. The answer should be condensation. If the response mentions a specific temperature, check whether your notes support it."
+  },
+  {
+    "id": 29,
+    "title": "Teach a format with examples",
+    "summary": "Show a model exactly how to tag feedback.",
+    "flow": [
+      "Examples",
+      "New input",
+      "Tag"
+    ],
+    "task": "Add an example for “Tracking has not updated” if the only labels are Packaging, Hardware and Other.",
+    "solution": "Use Other because this concerns delivery tracking. A boundary example can reduce forced guesses.",
+    "question": "How do these examples guide the model?",
+    "options": [
+      "They provide a pattern in the current context",
+      "They permanently retrain its weights",
+      "They increase the vocabulary size"
+    ],
+    "correct": 0,
+    "why": "Few-shot examples are part of the input to this request.",
+    "category": "Prompt Engineering",
+    "order": 27,
+    "body": "Few-shot prompting gives a model a small set of demonstrations inside the prompt. The examples should illustrate the distinctions that matter to the task.\n\nUse “Missing cable → Packaging” and “Screen flickers → Hardware”. Then ask for a tag for “The battery overheats”. A useful instruction specifies the allowed labels and adds Other for cases that fall outside them."
+  },
+  {
+    "id": 30,
+    "title": "Ask for structured output",
+    "summary": "Extract a task without inventing a deadline.",
+    "flow": [
+      "Notes",
+      "Fields",
+      "Validation"
+    ],
+    "task": "The model returns Friday as the due date. The format is valid. Should you accept it?",
+    "solution": "No. A valid field can hold a false value. Compare the date with the source and leave it unknown.",
+    "question": "What can a schema check directly?",
+    "options": [
+      "Whether a promise was sincere",
+      "Whether a future event will occur",
+      "Whether a required field exists"
+    ],
+    "correct": 2,
+    "why": "A schema constrains structure. Evidence checks are a separate step.",
+    "category": "Prompt Engineering",
+    "order": 28,
+    "body": "Structured output makes a response easier to use in another program. Decide which fields are required and how to represent unknown values before writing the prompt.\n\nTry “Extract owner, task and due date. Use null for missing fields. Return only those fields.” For “Asha will check the projector”, expect Asha, check the projector and null. A program should verify field names and types before storing the result."
+  },
+  {
+    "id": 31,
+    "title": "Test two prompts fairly",
+    "summary": "Build a tiny scorecard for summaries.",
+    "flow": [
+      "Fixed inputs",
+      "Two prompts",
+      "Scorecard"
+    ],
+    "task": "Which would you choose for a draft calendar where false dates are especially costly?",
+    "solution": "Choose B under that priority and flag its missing date for review. Check fresh notes before adopting the change.",
+    "question": "Why use the same test notes?",
+    "options": [
+      "To isolate the effect of the prompt",
+      "To guarantee equal outputs",
+      "To avoid checking facts"
+    ],
+    "correct": 0,
+    "why": "Different notes could make one prompt look better simply because its inputs were easier.",
+    "category": "Prompt Engineering",
+    "order": 29,
+    "body": "A prompt that works on one example may fail when the input is longer or ambiguous. Define the goal first and compare prompts on the same cases with the same model settings.\n\nTry five notes with known dates and five without dates. Prompt A extracts all five real dates but invents three more. Prompt B extracts four real dates and invents none. Count omissions and inventions separately."
+  },
+  {
+    "id": 32,
+    "title": "What embeddings capture",
+    "summary": "Compare meanings using two short vectors.",
+    "flow": [
+      "Text",
+      "Vector",
+      "Similarity"
+    ],
+    "task": "Place cocoa at [1, 3]. Is it closer to tea or bus?",
+    "solution": "Tea is two units away. Bus is more than four units away. Proximity suggests relatedness in this map, not identical meaning.",
+    "question": "Which item is nearest to tea in the original map?",
+    "options": [
+      "Bus",
+      "Coffee",
+      "Both are equally close"
+    ],
+    "correct": 1,
+    "why": "Only one coordinate changes by one unit between tea and coffee.",
+    "category": "Large Language Models",
+    "order": 30,
+    "body": "An embedding represents an item with numbers learned from data. Nearby vectors often reflect a useful relationship. The meaning of nearby depends on the model and task.\n\nUse a toy map with tea at [1, 1], coffee at [2, 1] and bus at [5, 4]. From tea, coffee is one unit away. The bus is five units away by straight-line distance. Real dimensions rarely have simple names."
+  },
+  {
+    "id": 33,
+    "title": "Attention in context",
+    "summary": "See how a token draws on earlier words.",
+    "flow": [
+      "Query",
+      "Weights",
+      "Mixture"
+    ],
+    "task": "Swap the two weights. What is the new result?",
+    "solution": "The sum becomes 2 plus 4, or 6. These invented weights illustrate mixing. They cannot prove why a real model chose a word.",
+    "question": "Which items are combined after weighting?",
+    "options": [
+      "File names",
+      "Learning rates",
+      "Value vectors"
+    ],
+    "correct": 2,
+    "why": "Attention uses query and key comparisons to determine how to combine values.",
+    "category": "Large Language Models",
+    "order": 31,
+    "body": "Attention lets a token combine information from other positions. A query is compared with keys to produce weights. The weights control how much each corresponding value contributes.\n\nImagine reading “The dog chased the ball because it bounced.” A toy attention head assigns 0.8 to ball and 0.2 to dog. If the values are 10 and 5, their weighted sum is 8 plus 1, or 9. Real heads combine vectors and often many positions."
+  },
+  {
+    "id": 34,
+    "title": "Budget a context window",
+    "summary": "Make room for a reply before adding documents.",
+    "flow": [
+      "Instructions",
+      "Evidence",
+      "Reply"
+    ],
+    "task": "Can you fit three passages of 300 tokens each?",
+    "solution": "They require 900 tokens. Trim at least 100, shorten the history or select the two strongest passages.",
+    "question": "What should be reserved before filling the window?",
+    "options": [
+      "The entire document archive",
+      "Space for the reply",
+      "All previous conversations"
+    ],
+    "correct": 1,
+    "why": "A response needs room within the assumed shared limit.",
+    "category": "Large Language Models",
+    "order": 32,
+    "body": "A context window limits how many tokens a model can handle in a request. In a system with a shared input and output budget, long documents can crowd out room for the response.\n\nAssume a toy limit of 2,000 tokens. Instructions and the question take 300, conversation history takes 500 and you reserve 400 for the answer. That leaves 800 for retrieved text. Include any formatting overhead in the estimate."
+  },
+  {
+    "id": 35,
+    "title": "Temperature and sampling",
+    "summary": "Compare predictable and varied word choices.",
+    "flow": [
+      "Scores",
+      "Temperature",
+      "Sample"
+    ],
+    "task": "For an experiment, generate five short story openings at each of two settings. What would you measure?",
+    "solution": "Count distinct openings and repeated phrases while keeping the prompt and model fixed. Five samples offer a quick illustration, not a reliable benchmark.",
+    "question": "What does a higher temperature typically change?",
+    "options": [
+      "Size of the model weights",
+      "Access to current information",
+      "Variety of sampled output"
+    ],
+    "correct": 2,
+    "why": "Sampling changes how tokens are chosen. It supplies no new evidence.",
+    "category": "Large Language Models",
+    "order": 33,
+    "body": "A model produces scores for possible next tokens. Temperature rescales the scores before they become probabilities. With positive temperatures, a lower value generally concentrates more probability on high-scoring choices.\n\nImagine a word game where “rain” leads “wind” and “fog”. Cooling the distribution makes rain more dominant. Warming it gives alternatives a greater chance without changing which raw score was highest."
+  },
+  {
+    "id": 36,
+    "title": "Prompting or fine-tuning?",
+    "summary": "Choose how to teach a consistent writing style.",
+    "flow": [
+      "Goal",
+      "Examples",
+      "Method"
+    ],
+    "task": "The shop changes its closing time weekly. Where should updates go?",
+    "solution": "Update the maintained record and retrieve it for each relevant question. Check the returned date and location.",
+    "question": "Which method involves additional parameter training?",
+    "options": [
+      "Fine-tuning",
+      "Adding a paragraph to a prompt",
+      "Looking up a schedule"
+    ],
+    "correct": 0,
+    "why": "Fine-tuning changes trainable weights through optimization.",
+    "category": "Large Language Models",
+    "order": 34,
+    "body": "Prompting supplies instructions at request time. Fine-tuning trains some or all model parameters on additional examples. Retrieval supplies relevant material when a question arrives.\n\nA shop wants replies in its house style and accurate opening hours. Start with a style guide and sample replies. Retrieve current hours from a maintained record. If consistent formatting still fails on many examples, test fine-tuning on approved samples."
+  },
+  {
+    "id": 5,
+    "category": "RAG",
+    "title": "Chat with a document",
+    "summary": "Trace an answer back to a library handbook.",
+    "flow": [
+      "Question",
+      "Find text",
+      "Answer"
+    ],
+    "task": "Ask ‘What is the late fee?’ Decide what the assistant should say using only these two sections.",
+    "solution": "Neither section mentions a fee. The assistant should say the fee is unspecified and suggest checking the full borrowing policy.",
+    "question": "What should you check first if the answer quotes the wrong rule?",
+    "options": [
+      "The font size",
+      "The reply length",
+      "Which passage the app retrieved"
+    ],
+    "correct": 2,
+    "why": "Inspect the retrieved text to distinguish a search error from a writing error.",
+    "order": 35,
+    "body": "Imagine a college handbook with two sections. Section A says ‘Students may borrow three books for 14 days.’ Section B says ‘The reading room closes at 6 pm.’ You ask how long you can keep a book.\n\nRetrieval-augmented generation (RAG) combines search with writing. The app splits the handbook into sections and indexes them. Search selects the passage most relevant to your question. The language model receives that passage along with the question.\n\nA grounded reply is ‘You can keep a book for 14 days (section A).’ Open the cited passage to verify it. If search returned only section B, the model would lack the borrowing rule."
+  },
+  {
+    "id": 37,
+    "title": "Split documents into chunks",
+    "summary": "Keep a rule and its exception together.",
+    "flow": [
+      "Handbook",
+      "Sections",
+      "Chunks"
+    ],
+    "task": "A paragraph begins “This limit doubles during holidays.” What should you include with it?",
+    "solution": "Keep the sentence that defines the original limit, plus its heading. Store a page reference so readers can verify it.",
+    "question": "Why might two chunks overlap?",
+    "options": [
+      "To preserve context near a boundary",
+      "To guarantee the answer is correct",
+      "To eliminate indexing"
+    ],
+    "correct": 0,
+    "why": "A small repeated section can keep related sentences together.",
+    "category": "RAG",
+    "order": 36,
+    "body": "A chunk is a passage the search system can return. Very long chunks may drown the answer in irrelevant text. Very short ones may separate facts that belong together.\n\nA handbook says “Books are due in 14 days. Reference books must stay inside.” If the first sentence is retrieved alone, someone may wrongly apply the rule to reference books. Splitting at topic headings can preserve the exception."
+  },
+  {
+    "id": 38,
+    "title": "Combine keyword and meaning search",
+    "summary": "Find a repair note using an exact part code.",
+    "flow": [
+      "Query",
+      "Two searches",
+      "Merged list"
+    ],
+    "task": "Should a highly similar note for P71 outrank a relevant note for P17?",
+    "solution": "Prefer the relevant P17 note. Treat a confirmed equipment ID as a filter when accuracy depends on the model.",
+    "question": "What clue most strongly benefits from exact matching?",
+    "options": [
+      "Too hot versus overheating",
+      "P17",
+      "A vague description of noise"
+    ],
+    "correct": 1,
+    "why": "Short identifiers can differ by one character even when nearby text is nearly identical.",
+    "category": "RAG",
+    "order": 37,
+    "body": "Keyword search is useful for exact strings such as equipment codes. Embedding search can match paraphrases even when few words overlap. Hybrid search combines their candidates.\n\nFor “P17 motor too hot”, keyword search finds a parts list for P17. Meaning search finds “Drive unit overheating” for another model. A repair note titled “P17 thermal shutdown” may fit both needs. Check the model code before ranking passages."
+  },
+  {
+    "id": 39,
+    "title": "Rerank and cite evidence",
+    "summary": "Choose which passage can support an answer.",
+    "flow": [
+      "Candidates",
+      "Reranker",
+      "Citation"
+    ],
+    "task": "Remove passage B. Can the assistant infer Saturday hours from A?",
+    "solution": "No. Search again or report that Saturday hours are missing. An unsupported citation would mislead the student.",
+    "question": "When should you improve initial retrieval?",
+    "options": [
+      "When the source is already first",
+      "When the font is too small",
+      "When the relevant passage never reaches the reranker"
+    ],
+    "correct": 2,
+    "why": "A reranker can only compare the candidates it receives.",
+    "category": "RAG",
+    "order": 38,
+    "body": "Retrieval finds possible evidence quickly. A reranker examines the question alongside each candidate and orders them again. It cannot promote a passage that never entered the candidate set.\n\nA student asks when the robotics lab opens on Saturday. Passage A lists weekday hours. B says “Saturday access starts at 10 am.” C lists lab equipment. Rank B first and cite its section alongside the answer."
+  },
+  {
+    "id": 40,
+    "title": "Evaluate retrieval quality",
+    "summary": "Calculate recall at three and reciprocal rank.",
+    "flow": [
+      "Known sources",
+      "Ranked hits",
+      "Metrics"
+    ],
+    "task": "Move D to first place and rank the list D, A, B, C. Recalculate both values.",
+    "solution": "Both relevant passages are now in the first three, giving recall 1. The first hit is at rank one, giving reciprocal rank 1.",
+    "question": "Can perfect recall guarantee a correct written answer?",
+    "options": [
+      "No, generation can still misread the evidence",
+      "Yes, every retrieved word will be copied",
+      "Yes, ranking verifies the claim"
+    ],
+    "correct": 0,
+    "why": "Evaluate the generated claims against their sources separately.",
+    "category": "RAG",
+    "order": 39,
+    "body": "Prepare questions with a list of relevant passages for each. Recall at k measures how many known relevant passages occur in the first k results divided by the total number of known relevant passages.\n\nFor a question with relevant passages B and D, the ranking is A, B, C, D. Recall at three is one half. The first relevant item is second, so reciprocal rank is also one half. Averaging reciprocal ranks across questions gives MRR."
+  },
+  {
+    "id": 41,
+    "title": "Workflow or agent?",
+    "summary": "Choose how much freedom a task needs.",
+    "flow": [
+      "Goal",
+      "Decision",
+      "Action"
+    ],
+    "task": "A program converts every invoice into the same three fields. Does it need an agent?",
+    "solution": "A fixed extraction and validation workflow is enough. Add flexible planning only if measured exceptions justify it.",
+    "question": "What distinguishes the agent in this example?",
+    "options": [
+      "It always uses a larger model",
+      "It must use several agents",
+      "It can choose its next permitted action"
+    ],
+    "correct": 2,
+    "why": "The key distinction is who decides the next step.",
+    "category": "Agentic AI",
+    "order": 40,
+    "body": "A workflow follows a path you specify. An agent can choose among allowed actions using a goal and its observations. Both can use a language model.\n\nTo summarize every uploaded report, always extract text, summarize and save a draft. For a missing parcel enquiry, the next step depends on whether an order ID is present and what the tracking service returns. A small decision tree may still handle common cases."
+  },
+  {
+    "id": 42,
+    "title": "How tools get called",
+    "summary": "Trace a read-only order lookup.",
+    "flow": [
+      "Request",
+      "Arguments",
+      "Result"
+    ],
+    "task": "The tool times out. What should the assistant tell the customer?",
+    "solution": "Say that the current status could not be retrieved. A timeout gives no evidence that the order shipped.",
+    "question": "Which component must enforce access to the order?",
+    "options": [
+      "Application handling the tool",
+      "Customer’s message",
+      "Generated explanation"
+    ],
+    "correct": 0,
+    "why": "Only the trusted application can check the authenticated customer against the order record.",
+    "category": "Agentic AI",
+    "order": 41,
+    "body": "A model can request a named function with structured arguments. The application validates the request, checks access, runs the function and returns its result. The function does the actual lookup.\n\nA customer asks about order 271. The assistant proposes lookup_order with ID 271. The application verifies that this order belongs to the signed-in customer. The tool returns “Packed”. The assistant can now report that status."
+  },
+  {
+    "id": 43,
+    "title": "Build an agent loop",
+    "summary": "Stop a search when it has enough evidence.",
+    "flow": [
+      "Observe",
+      "Act",
+      "Check"
+    ],
+    "task": "All three searches return only a building. What should happen?",
+    "solution": "Stop at the limit, share the confirmed building and mark the room unknown. Offer a human contact if available.",
+    "question": "Why stop before the third call when the room is known?",
+    "options": [
+      "Three calls are mandatory",
+      "The success condition is already met",
+      "The final answer must use every tool"
+    ],
+    "correct": 1,
+    "why": "A step budget is a ceiling and success can end the loop earlier.",
+    "category": "Agentic AI",
+    "order": 42,
+    "body": "A loop repeats a decision after receiving new information. Define success and a maximum number of actions before starting. Otherwise a failed tool can cause repeated requests.\n\nA campus assistant has three searches to find a room number. The first result names a building. The second provides a room in that building for the right event and date. The assistant has enough evidence to stop after two searches."
+  },
+  {
+    "id": 44,
+    "title": "Memory and checkpoints",
+    "summary": "Resume a task after a connection drops.",
+    "flow": [
+      "Task state",
+      "Checkpoint",
+      "Resume"
+    ],
+    "task": "A draft was created but never approved. Which step should resume?",
+    "solution": "Reopen the review step with the saved draft. A saved draft is not approval to publish it.",
+    "question": "Which field is most useful for resuming?",
+    "options": [
+      "All unrelated conversations",
+      "The colour of the browser window",
+      "Last completed step"
+    ],
+    "correct": 2,
+    "why": "The last completed step tells the workflow what still needs attention.",
+    "category": "Agentic AI",
+    "order": 43,
+    "body": "Working memory holds information for the current task. A checkpoint stores enough state to resume later. Long-term preferences belong in a separate store with a clear reason for retaining them.\n\nA study planner has collected three topics and drafted a schedule. Save the topic list, draft version and pending review step. After a crash the planner can reopen the draft instead of asking the learner to start again."
+  },
+  {
+    "id": 45,
+    "title": "Keep a human in control",
+    "summary": "Design an approval step for outgoing messages.",
+    "flow": [
+      "Draft",
+      "Review",
+      "Send"
+    ],
+    "task": "A send attempt times out after the server may have accepted it. Should the agent immediately repeat it?",
+    "solution": "Check the send record using a unique request ID first. If the result is uncertain, flag it for review before repeating the action.",
+    "question": "What should invalidate the original approval?",
+    "options": [
+      "Reopening the unchanged preview",
+      "A new recipient",
+      "Reading the draft aloud"
+    ],
+    "correct": 1,
+    "why": "The previous approval covered a specific audience.",
+    "category": "Agentic AI",
+    "order": 44,
+    "body": "An agent that sends messages can affect real people. Separate drafting from sending and show the exact recipients, subject and body for review.\n\nA teacher approves a reminder for one class. If a later edit adds another class, the approved action has changed. Request fresh approval for that version. Record the send result so a retry does not create duplicate messages."
+  },
+  {
+    "id": 6,
+    "category": "AI across industries",
+    "title": "Retail · Recommendations",
+    "summary": "Rank videos using a viewer’s recent interests.",
+    "flow": [
+      "History",
+      "Scoring",
+      "Ranking"
+    ],
+    "task": "Give photography three points instead. Rank the same videos again.",
+    "solution": "Robot camera scores five, portraits three and assembly two. A small change in preference swaps the last two videos.",
+    "question": "How could the app help viewers discover unfamiliar subjects?",
+    "options": [
+      "Reserve a slot for a new topic",
+      "Repeat the top video",
+      "Hide all other tags"
+    ],
+    "correct": 0,
+    "why": "Trying an unfamiliar choice gives the system a chance to learn about a new interest.",
+    "order": 45,
+    "body": "A learning app needs to choose your next video. One simple approach compares topics you have watched with the tags on available lessons.\n\nGive each robotics tag two points and each photography tag one point, based on a fictional viewing history. A robot camera tutorial with both tags earns three. A robot assembly video earns two. A portrait tutorial earns one.\n\nSorting by score puts the camera tutorial first. Real systems can learn weights from feedback. Watching a video once may reflect a school assignment, so a system that only repeats familiar topics can miss new interests."
+  },
+  {
+    "id": 46,
+    "title": "Education · A study assistant",
+    "summary": "Turn a chapter into questions students can verify.",
+    "flow": [
+      "Chapter",
+      "Quiz",
+      "Review"
+    ],
+    "task": "Draft one supported question and name the expected answer.",
+    "solution": "Ask “What must be true about the lengths of the four sides?” The answer is that they are equal. Check the exact phrase in the chapter.",
+    "question": "Which measure checks whether questions stay within scope?",
+    "options": [
+      "Fraction supported by the assigned text",
+      "Average question length",
+      "Number of colours used"
+    ],
+    "correct": 0,
+    "why": "A reviewer can compare every expected answer with the source.",
+    "category": "AI across industries",
+    "order": 46,
+    "body": "A teacher wants practice questions that stay inside assigned material. Start with one short passage, generate a question with a supporting sentence and have a teacher review both before distribution.\n\nA sample chapter says “A square has four equal sides and four right angles.” The question “How many right angles does a square have?” is supported. A question about the diagonal formula requires material outside this passage."
+  },
+  {
+    "id": 47,
+    "title": "Agriculture · Inspect leaf photos",
+    "summary": "Recognize when a camera shortcut fools a model.",
+    "flow": [
+      "Leaf photo",
+      "Screening",
+      "Field review"
+    ],
+    "task": "How could you test whether the background matters while keeping the leaf unchanged?",
+    "solution": "Photograph the same leaf against different backgrounds with similar lighting. Large changes in the score suggest a shortcut worth investigating.",
+    "question": "Which test best represents a new farm?",
+    "options": [
+      "Copies of training photographs",
+      "Images from a held-out farm",
+      "Only photos with black backgrounds"
+    ],
+    "correct": 1,
+    "why": "A separate location tests variation in real collection conditions.",
+    "category": "AI across industries",
+    "order": 47,
+    "body": "A photo classifier might help field teams prioritize visibly damaged leaves for inspection. A photo alone may not establish the cause of a mark. Use labels that describe what reviewers actually observed.\n\nSuppose every spotted leaf was photographed on black paper and every clear leaf outdoors. A model could rely on background colour. Photograph both groups in varied settings and hold out entire farms for a realistic evaluation."
+  },
+  {
+    "id": 48,
+    "title": "Manufacturing · Review defect alerts",
+    "summary": "Balance inspection workload and missed defects.",
+    "flow": [
+      "Sensor data",
+      "Alert",
+      "Inspection"
+    ],
+    "task": "Which setting meets a requirement to catch at least 85% of defects in this batch?",
+    "solution": "The lower cutoff catches 18 of 20, or 90%. The higher one catches 14 of 20, or 70%. Recheck the result on later batches.",
+    "question": "Why sample products with no alert?",
+    "options": [
+      "To discover missed defects",
+      "To count only correct alerts",
+      "To increase the model score"
+    ],
+    "correct": 0,
+    "why": "Checking flagged products alone cannot reveal how many defects passed through.",
+    "category": "AI across industries",
+    "order": 48,
+    "body": "A factory model flags products that may have surface defects. Every alert takes inspection time. Raising the cutoff usually reduces alerts and can let more defects pass unnoticed.\n\nIn a fictional batch with 20 defects, a low cutoff raises 40 alerts and catches 18 defects. A higher cutoff raises 16 alerts and catches 14. The higher setting removes 24 reviews but misses four additional defects."
+  },
+  {
+    "id": 49,
+    "title": "Logistics · Forecast delivery times",
+    "summary": "Compare a model against a simple baseline.",
+    "flow": [
+      "Route history",
+      "Forecast",
+      "Actual time"
+    ],
+    "task": "Which forecast has lower mean absolute error? What would you check before using it?",
+    "solution": "The model averages 3 minutes and the baseline about 6.7. Check more routes, peak hours and unusual delays before adopting it.",
+    "question": "Why keep a baseline?",
+    "options": [
+      "To guarantee every arrival time",
+      "To measure whether complexity improves predictions",
+      "To remove late deliveries from testing"
+    ],
+    "correct": 1,
+    "why": "A simple reference shows how much the new model actually adds.",
+    "category": "AI across industries",
+    "order": 49,
+    "body": "A dispatch team can begin with a baseline such as the typical journey time for a route. Compare more complex models using the same future deliveries and only information available when dispatching.\n\nThree trips take 20, 30 and 40 minutes. A baseline always predicts 30, giving absolute errors of 10, 0 and 10. A model predicts 22, 27 and 36, giving errors of 2, 3 and 4. Mean absolute error averages those distances."
+  }
+]
